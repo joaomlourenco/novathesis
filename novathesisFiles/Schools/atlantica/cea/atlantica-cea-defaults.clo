@@ -19,7 +19,8 @@
 
 % The Projecto Final de Licenciatura is the final work of the BSc
 \AddValidDegree{atlantica/cea}{bsc}
-\ntsetup{doctype=bsc}
+% Same guard as upl/isel: set the degree, but not over one the author chose.
+\ifbscdoc{}{\ntsetup{doctype=bsc}}
 
 
 %%=======================================================================

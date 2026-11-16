@@ -25,7 +25,9 @@
 \def\@novafctcovercolor{red}
 \input{\DIRSCHOOLS/nova/fct/nova-fct-red-defaults.clo}
 
-\ntsetup{doctype=bsc}
+% ADC is a BSc course; leave an author who already chose a BSc-class
+% doctype alone. Same guard as upl/isel.
+\ifbscdoc{}{\ntsetup{doctype=bsc}}
 
 
 %%=======================================================================
