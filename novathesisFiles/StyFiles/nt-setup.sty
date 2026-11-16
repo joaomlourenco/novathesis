@@ -920,6 +920,17 @@
                {}
   }
 
+% The school's own file may have set the doctype -- nova/fct/cbbi takes msc,
+% atlantica/cea bsc -- and that is a legitimate thing for a school that awards
+% one degree to say. \@DOCTYPE follows the option, but \@DOCCLASS was frozen
+% above, before this file was read, and \ifmaindoc compares the two: left
+% stale, it reports a dissertation as a dissertation PLAN, and \ifphddoc,
+% \ifmscdoc and \ifbscdoc answer for the degree the document started as.
+% Freeze it again now that the school has had its say.
+\ExplSyntaxOn
+\xdef\@DOCCLASS{\prop_item:Ne \c__nt_docclass_prop {\@DOCTYPE}}
+\ExplSyntaxOff
+
 \ValidateLtxProcessor{\@UNIV}{\@SCHL}{\@DEGREEACR}
 \ValidateDegree{\@UNIV}{\@SCHL}{\@DEGREEACR}
 
