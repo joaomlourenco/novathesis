@@ -128,7 +128,7 @@ The template is open‑source and actively maintained.
 
 ### ✔ School‑Compliant
 
-- 25+ schools supported
+- 30 schools, across 11 institutions
 - Automatic generation of covers, spine, and formatting rules
 
 ### ✔ Modern Tooling
@@ -307,8 +307,8 @@ Quick links that stay on GitHub:
 
 **[novathesis.org](https://novathesis.org)** hosts the up-to-date, browsable versions of both:
 
-- 🏫 **[Find your school](https://novathesis.org/en/schools.html)** — the full list of 25+
-  supported institutions, each with a ready-to-use starter repository
+- 🏫 **[Find your school](https://novathesis.org/en/schools.html)** — every supported
+  school, each with a ready-to-use starter repository
 - 🖼️ **[Showcase](https://novathesis.org/en/showcase.html)** — sample covers, spines, and
   chapters for every supported school
 
