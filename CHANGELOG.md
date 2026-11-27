@@ -1,8 +1,21 @@
-# novathesis Template Changelog (v1.0.0 - v8.6.0)
+# novathesis Template Changelog (v1.0.0 - v8.6.1)
 
-This document summarizes the changes and improvements made to the **nova**thesis template from version **1.0.0** to the current version **8.6.0**.
+This document summarizes the changes and improvements made to the **nova**thesis template from version **1.0.0** to the current version **8.6.1**.
 
 ---
+
+## v8.6.1 (2026-11-27)
+
+### What was fixed
+*   **With an author-year citation style (e.g. `style=apa`), the AI-disclosure footnotes cited in the narrative form**, printing "LuaLaTeX The LaTeX Project team, 1985" and "GAIDeT taxonomy Suchikova et al., 2026" without parentheses. The bundled `aidisclose` is now v1.13.2, which cites with `\parencite` when it is available. Numeric styles are unchanged.
+*   **The GAIDeT reference printed its third author as "da Silva, J. A. T."** The surname is now protected (`{Teixeira da Silva}`) in `fix-bib.bib`.
+*   **With `style=apa`, the reference to the template printed its title as "the manual: a latex template…"**, lowercased by APA's sentence casing. "The Manual" and "LaTeX" are now protected, so the title matches the Zenodo record in every style.
+*   **The colophon ran the reference to the template into "This is a PDF/A-2b archival copy."** (and, with `style=apa`, spaced out the DOI URL). The PDF/A sentence now starts its own paragraph.
+*   **A school that awards a single degree no longer erases the author's choice of the variant of that degree.** `nova/fct/cbbi`, `nova/fct/di-adc` and `atlantica/cea` now use the guard that `upl/isel` already had, so `doctype=mscplan` is no longer silently turned into `msc`. `\@DOCCLASS` is frozen again once the school's file has been read, so a dissertation in these schools is no longer mistaken for a dissertation plan (which stopped the build with "Key … not found in memory 'DissertationPlan'"); `nova/fct/cbbi` now reads the degree name by class, and `upl/isel` takes the `msc` wording for `mscplan`.
+*   **Two error messages now say what is wrong.** `school=uminho` (a university, not a school) stops at the option and says where its schools are; an invalid degree names the school, lists the degrees it offers and says to put `doctype` *above* the school line.
+
+### Documentation
+*   The README counts the schools from the repository: 30 schools in 11 institutions.
 
 ## v8.6.0 — Albatross: Crossing the Atlantic (2026-10-30)
 

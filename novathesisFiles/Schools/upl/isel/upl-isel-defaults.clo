@@ -61,6 +61,10 @@
 \NewMemStore{DocType}
 \SetDocType(bsc)={Trabalho de Projeto}
 \SetDocType(msc)={Dissertação}
+% The plan of a dissertation is still a dissertation: the mscplan strings
+% below print "Plano de" themselves, and without this entry doctype=mscplan
+% stops with "Key 'mscplan' not found in memory 'DocType'".
+\SetDocType(mscplan)={Dissertação}
 \SetSpecializationString*(pt)={na Área de Especialização de}
 
 % --------------------------------------------------------------------

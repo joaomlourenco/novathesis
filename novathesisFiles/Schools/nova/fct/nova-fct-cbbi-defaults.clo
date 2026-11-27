@@ -27,7 +27,11 @@
 \NTOptNewValue{nova/fct/company/name}{}
 
 % NOVA FCT specific customization
-\ntsetup{doctype=msc}
+% CBBi awards no PhD, so the document defaults to a dissertation -- but only
+% when the author has not asked for one of its own variants. Setting it
+% unconditionally also overrode doctype=mscplan, which is why the cover
+% carries mscplan strings that nothing could reach. Same guard as upl/isel.
+\ifmscdoc{}{\ntsetup{doctype=msc}}
 \ntsetup{print/frontpage=true}
 \openany
 
@@ -128,7 +132,7 @@
 \SetSpine(tas,2)={\fontsize{11}{6}\selectfont\bfseries%
                \GetDocAuthor(name,short)\\[-0.5pt]}
 \SetSpine(tas,3)={\fontsize{8.5}{6}\selectfont%
-               \MakeUppercase{\GetDegreeNamePrefix(\@DOCTYPE,\@LANG@COVER)} \bfseries\GetMajorField(\@LANG@COVER)\\[-3pt]}
+               \MakeUppercase{\GetDegreeNamePrefix(\@DOCCLASS,\@LANG@COVER)} \bfseries\GetMajorField(\@LANG@COVER)\\[-3pt]}
 \SetSpine(tas,4)={\fontsize{5.4}{5}\selectfont%
                \textbf{\MakeUppercase{\GetSpecializationString(\@LANG@COVER)}}
                \fontsize{7}{5}\selectfont\GetMinorField(\@LANG@COVER)\\[-5pt]}
@@ -220,7 +224,7 @@
   \node[anchor=north west] at ($(current page.north west) + (14.6mm,-97.25mm)$)
     {\fontsize{16.25}{14.5}\selectfont\sffamily%
       \makecell[tl]{
-      \MakeUppercase{\GetDegreeNamePrefix(\@DOCTYPE,\@LANG@COVER)}\\
+      \MakeUppercase{\GetDegreeNamePrefix(\@DOCCLASS,\@LANG@COVER)}\\
       \let\oldnewline\\%
       \renewcommand{\\}{\oldnewline\bfseries}%
       \bfseries%

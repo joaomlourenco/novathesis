@@ -4,7 +4,7 @@
 %%  novathesis — nt-core.sty
 %% ----------------------------------------------------------------------------
 %%
-%% Version 8.6.0 (2026-10-30)
+%% Version 8.6.1 (2026-11-27)
 %% Copyright (C) 2004-26 by João M. Lourenço <joao.lourenco@fct.unl.pt>
 %% Departamento de Informática (www.di.fct.unl.pt)
 %% Faculdade de Ciências e Tecnologia (www.fct.unl.pt)
@@ -347,11 +347,26 @@
       }
   }
 
+% The school is named from \option{schoolgiven} rather than from #1: the rule
+% that fired may have been inherited from the university or from the school
+% above this one, and naming the inherited rule's key tells the reader about a
+% school they did not write down. #2 is the list the rule allows.
+%
+% The remedy has to say "above", not just "set it": a degree set after the
+% school line passes this check and then fails much later, at \begin{document},
+% with a missing memstore key -- the cover strings were stored under the old
+% doctype while the school file was loading.
 \msg_new:nnnn { novathesis } { invalid-degree }
-  { Invalid~degree~for~"#1". }
   {
-    You~selected~doctype=\option{/novathesis/doctype},~
-    but~"#1"~only~offers:~#2.
+    School~"\option{/novathesis/schoolgiven}"~does~not~offer~
+    doctype=\option{/novathesis/doctype}.
+  }
+  {
+    It~offers~only:~#2.~
+    Put~the~degree~ABOVE~the~school~in~0-Config/1_novathesis.tex,~e.g.~
+    \iow_char:N\\ntsetup{doctype=#2}~before~
+    \iow_char:N\\ntsetup{school=\option{/novathesis/schoolgiven}}.~
+    Setting~it~after~the~school~is~too~late~to~help.
   }
 
 \NewDocumentCommand { \ValidateDegree } { m m m }
@@ -899,6 +914,18 @@
   {
     \optionsalso{/novathesis/schoolgiven=#1}%
     \StrCut{#1}{/}\@UNIV\@SCHL\StrCut{\@SCHL}{/}\@SCHL\@DEGREEACR
+    % A one-segment id names a university's shared configuration -- its name,
+    % its fonts, whatever its schools have in common -- and defines no cover,
+    % no logo and no school name. Accepting it only moved the failure: the
+    % build went looking for "<univ>//<univ>--defaults.clo", or, under
+    % LuaLaTeX, died first in a cascade of expansion errors that never
+    % mentioned the school at all. Every valid id has at least two segments.
+    \IfStrEq{\@SCHL}{}
+      {\ClassError{novathesis}
+         {'#1' is a university, not a school}
+         {Write school=<university>/<school>, for example school=#1/<school>.^^J%
+          The schools of #1 are the sub-directories of
+          novathesisFiles/Schools/#1/.}}{}
     \IfStrEq{\@DEGREEACR}{}{\def\@DEGREEACR{\option{/novathesis/doctype}}}{}
   }
 \ntsetup{school=nova/fct}
