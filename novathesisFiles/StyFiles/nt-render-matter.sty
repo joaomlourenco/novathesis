@@ -843,22 +843,21 @@
 }
 
 
+% Typesets the contents of the copyright page.  The caller is responsible for
+% the "main document" and print/copyright checks (\ntprintcopyright does both),
+% so they are not repeated here.
 \newcommand*{\ntprintcopyrightpage}{%
-  \ifmaindoc{% only print if a main document
-    \iftoggle{/novathesis/print/copyright}{% if copuyright toggle is on
-      \InputIfFileExistsInDirsTF {copyright.clo}
-        {
-          {\DIRSCHOOLS/\@UNIV/\@SCHL},
-          {\DIRSCHOOLS/\@UNIV},
-          {\DIRSTYFILES},
-        }
-        {}
-        {
-          \ClassError{novathesis}
-                     {No 'copyright.clo' file was found!}{}
-        }
-    }{}%
-  }{}
+  \InputIfFileExistsInDirsTF {copyright.clo}
+    {
+      {\DIRSCHOOLS/\@UNIV/\@SCHL},
+      {\DIRSCHOOLS/\@UNIV},
+      {\DIRSTYFILES},
+    }
+    {}
+    {
+      \ClassError{novathesis}
+                 {No 'copyright.clo' file was found!}{}
+    }
 }
 
 
