@@ -1123,6 +1123,13 @@
 }
 
 
+% nt-spine.sty declares itself with \ProvidesExplPackage but is \input from the
+% class, where LaTeX would warn "You have requested document class
+% 'novathesis', but the document class provides 'nt-spine'".  Make the "current
+% file" match the declaration while it is read, then restore it.
+\let\@nt@savedcurrname\@currname
+\let\@nt@savedcurrext\@currext
+\def\@currname{nt-spine}\def\@currext{sty}
 \InputIfFileExistsInDirsTF {nt-spine.sty}
   {%
     {\DIRSCHOOLS/\@UNIV/\@SCHL},
@@ -1131,6 +1138,8 @@
   }
   {} % true
   {\ClassError{novathesis}{No 'nt-spine' file found.}{}}%
+\let\@currname\@nt@savedcurrname
+\let\@currext\@nt@savedcurrext
 
 \ifoptionequal{/novathesis/spine/layout}{false}
   {}% skip the spine
