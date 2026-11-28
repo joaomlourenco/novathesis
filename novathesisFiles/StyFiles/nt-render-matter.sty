@@ -1378,10 +1378,16 @@
   % \typeout{XXX [\GetDocAuthor(name)]}
   % \typeout{XXX [\GetDocTitle(\@LANG@MAIN,main,plain)]}
   % \typeout{XXX [\GetDocTitle(\@LANG@MAIN,sub,plain)]}
-  \hypersetup{%
-    pdfauthor={\GetDocAuthor(name)},
-    pdftitle={\GetDocTitle(\@LANG@MAIN,main,plain)},
-    pdfsubject={\GetDocTitle(\@LANG@MAIN,sub,plain)},
+  % With PDF/A (pdfx, docstatus=final) the title, author and subject come from
+  % the .xmpdata file written in nt-packages.sty, and hyperref refuses to set
+  % them again ("Option 'pdftitle' has already been used, setting the option
+  % has no effect"), so only set them here when pdfx is not loaded.
+  \@ifpackageloaded{pdfx}{}{%
+    \hypersetup{%
+      pdfauthor={\GetDocAuthor(name)},
+      pdftitle={\GetDocTitle(\@LANG@MAIN,main,plain)},
+      pdfsubject={\GetDocTitle(\@LANG@MAIN,sub,plain)},
+    }%
   }
 
   %--------------------------------
