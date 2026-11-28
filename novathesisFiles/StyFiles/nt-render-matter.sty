@@ -84,33 +84,26 @@
 \newcommand{\ntprintacknowledgements}
   {\@nt@printifmaindoc@i{acknowledgements}}
 
-\newcommand*{\ntprintstatement}{%
-  \ifdocworking{}{% Only print statement if provisional or final
+% Prints the file(s) registered under #1 (statement | frontpage), unless the
+% document is a working version or not a main document (thesis plan and
+% similar), or the print/#1 toggle is off.  The file for the current language
+% is preferred, then the language-less one.
+\newcommand*{\@nt@printunlessworking}[1]{%
+  \ifdocworking{}{% Only print if provisional or final
     \ifmaindoc{% Skip thesis plan and similar documents
-      \iftoggle{/novathesis/print/statement}{% if statement toggle is on
-        \NTRunHook{statement/pre}%
-        \iffileadded[\@LSHORT]{statement}
-          {\PrintAddedFile[\@LSHORT]{statement}}
-          {\PrintAddedFile{statement}}%
-        \NTRunHook{statement/post}%
+      \iftoggle{/novathesis/print/#1}{%
+        \NTRunHook{#1/pre}%
+        \iffileadded[\@LSHORT]{#1}
+          {\PrintAddedFile[\@LSHORT]{#1}}
+          {\PrintAddedFile{#1}}%
+        \NTRunHook{#1/post}%
       }{}%
     }{}%
   }%
 }
 
-\newcommand*{\ntprintfrontpage}{%
-  \ifdocworking{}{% Only print institutional statement if provisional or final
-    \ifmaindoc{% Skip thesis plan and similar documents
-      \iftoggle{/novathesis/print/frontpage}{% if frontpage toggle is on
-        \NTRunHook{frontpage/pre}%
-        \iffileadded[\@LSHORT]{frontpage}
-          {\PrintAddedFile[\@LSHORT]{frontpage}}
-          {\PrintAddedFile{frontpage}}%
-        \NTRunHook{frontpage/post}%
-      }{}%
-    }{}%
-  }%
-}
+\newcommand*{\ntprintstatement}{\@nt@printunlessworking{statement}}
+\newcommand*{\ntprintfrontpage}{\@nt@printunlessworking{frontpage}}
 
 
 \newcommand{\ntprintaidisclose}{%
