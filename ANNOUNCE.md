@@ -1,73 +1,44 @@
-# Announcing novathesis v8.0.1
+# Announcing novathesis v8.6.1
 
-We are happy to announce the release of ****nova**thesis v8.0.1**, a release focused on speed, on a simpler build system, and on documentation you can trust.
+**nova**thesis v8.6.1 is out. It adds a new school, **Atlântica — Instituto Universitário**, and fixes a set of problems that showed up with author-year bibliography styles such as APA. There are no breaking changes: documents that build with v8.5.0 build with v8.6.1.
 
-This is a **major** release: glossaries changed their underlying technology, and existing documents need a short, guided migration.
+This release also carries v8.6.0, which was tagged but never announced.
 
-## Highlights of v8.0.1
+## What's new
 
-### Much faster builds ⚡
+### Atlântica — Instituto Universitário
 
-Glossaries used to consume 4 of the 16 write registers available in pdfTeX. That forced the template to load the `morewrites` package, which made every pdfLaTeX pass roughly **9 times slower**. Glossaries are now processed by **`bib2gls`**, which uses **no** write registers at all.
+`\ntsetup{school=atlantica/cea}` gives the layout of the *Projeto Final de Licenciatura* of the BSc in Ciências da Engenharia Aeronáutica: A4, two-sided, Times New Roman 12 pt with 1.5 line spacing, the school's margins and running header and footer, the cover and the title page, the "sole responsibility" statement, and an optional dedication. It follows the school's *Normas* (February 2019) and the layout of a dozen real Atlântica theses, so where the two differ, the theses won.
 
-The result: a full pdfLaTeX build of the manual went from **109 seconds to 36 seconds**. Glossaries also no longer require `-shell-escape`.
+Two things to know:
 
-As a result, `morewrites` is **no longer loaded by default**. The rare register-heavy document that overshoots the 16-file limit can bring it back with `FASTWRITES=0` (or `\def\ntmorewrites{}` before `\documentclass`); it is a no-op under LuaLaTeX.
+- The declaration on the conditions of reproduction is **off by default**, and its text is a generic placeholder. The official text is only on Atlântica's intranet; enable it with `print/copyright=true` and paste the real one into the school file.
+- The student number is printed on the cover when you set `\SetAuthorStudentNumber*()={12345}` in `0-Config/3_cover.tex`. Other schools ignore it.
 
-### ⚠️ Breaking change: glossaries now use `.bib` files
+The template now supports 30 schools in 11 institutions.
 
-Acronyms, glossary terms and symbols are now defined in **`.bib` files** processed by **`bib2gls`**, instead of `.tex` files processed by `makeglossaries`.
+### Times New Roman without Times New Roman
 
-To migrate:
+`style/font=times` used to fail on systems that do not have Times New Roman, Helvetica and Courier New, which means Overleaf and most Linux installations. Each missing font is now replaced by its metric-compatible TeX Gyre clone (Termes, Heros, Cursor), which ships with TeX Live.
 
-1. Run **`make glsbib`** to convert your `1-FrontMatter/*.tex` entry files to `.bib`.
-2. **Re-add any `sort` keys.** The conversion tool silently drops them. `make glsbib` counts them and warns you per file.
-3. Convert symbol entries from `@entry` to `@symbol`.
-4. Delete `\glsaddall` if your document calls it. It has no `bib2gls` equivalent.
-5. Delete the old `.tex` entry files once the output looks right.
+## What was fixed in v8.6.1
 
-You cannot miss this migration by accident: a registered `.tex` entry file now **stops the build** with an error that names the cause and the fix. The full procedure is in the *Migrating from 7.10.x* appendix of the manual.
+- **Author-year styles (`style=apa`) no longer garble the references the template adds itself.** The AI-disclosure footnotes now cite in parentheses, the GAIDeT reference prints "Teixeira da Silva" correctly, and the reference to the template keeps "The Manual" and "LaTeX" capitalised.
+- **The colophon** no longer runs the template reference into "This is a PDF/A-2b archival copy."
+- **A school that awards a single degree** (`nova/fct/cbbi`, `nova/fct/di-adc`, `atlantica/cea`) no longer erases the author's choice of the variant of that degree.
+- **Clearer errors:** `school=uminho` (a university, not a school) now says where its schools are, and an invalid degree names the school and lists the valid ones.
 
-**New requirement:** `bib2gls` is a Java program. It ships with TeX Live but needs a **JRE**. Overleaf provides one. Check your local installation with `bib2gls --version`.
+Full details are in the [changelog](https://github.com/joaomlourenco/novathesis/blob/main/CHANGELOG.md).
 
-### Build any variant from the command line
+## Upgrading
 
-Any `\ntsetup` option can now be set at build time, without editing a single configuration file.
+- **Overleaf / zip download:** take the new version and keep your own files (`0-Config/`, `1-FrontMatter/`, `2-MainMatter/`, `3-BackMatter/`, `4-Bibliography/`, `5-Figures/`).
+- **Git:** pull and rebuild.
+- To check which version you have, run `make info`, or look for the `NT VERSION` line in the log. Please paste it in bug reports.
 
-```bash
-make NT="doctype=msc,school=uminho/ec,lang=pt"
-```
+## Links
 
-This is the easiest way to try another school, language, or document type, and to keep several variants of the same document.
-
-### A simpler build system
-
-The build system was rebuilt from scratch around `latexmk`. The `Makefile` is now a thin wrapper, all LaTeX knowledge lives in `latexmkrc`, and the maintainer tooling moved to a separate `Makefile.dev` that is not shipped with the template.
-
-```bash
-make            # build with LuaLaTeX
-make watch      # rebuild on every save
-make view       # build and open the PDF
-make help       # all targets and variables
-```
-
-Useful variables: `V=1` (verbose), `BATCH=1` (for CI), `TL=2024` (pick a TeX Live release), `FILE=<root>`.
-
-### Documentation you can trust
-
-The whole manual and the comments in `0-Config/` were audited against the code. Several options were documented with wrong names or wrong defaults, and one documented command did not exist at all. Those are fixed, and four previously undocumented options are now described. See the release notes for the detailed list.
-
----
-
-## How to Update
-
-If you are starting a new thesis, download the latest version from our [GitHub repository](https://github.com/joaomlourenco/novathesis) or clone the branch for your school.
-
-If you are updating an existing document, read the **Breaking change** section above and the *Migrating from 7.10.x* appendix of the manual. `CHANGELOG.md` has the complete list of changes.
-
----
-
-**Thank you to all contributors who helped make this release possible!**
-Your feedback, bug reports, and code contributions keep this project alive and thriving.
-
-Happy writing! 📝
+- Release and manual (PDF): <https://github.com/joaomlourenco/novathesis/releases/tag/v8.6.1>
+- Wiki: <https://github.com/joaomlourenco/novathesis/wiki>
+- Questions: <https://github.com/joaomlourenco/novathesis/discussions>
+- Citing the template: the reference is added to your bibliography automatically (opt out with `\ntsetup{cite/template=false}`). If novathesis helped, a citation is the best thanks.
