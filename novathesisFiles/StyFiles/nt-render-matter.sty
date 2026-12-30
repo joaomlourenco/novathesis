@@ -84,33 +84,26 @@
 \newcommand{\ntprintacknowledgements}
   {\@nt@printifmaindoc@i{acknowledgements}}
 
-\newcommand*{\ntprintstatement}{%
-  \ifdocworking{}{% Only print statement if provisional or final
+% Prints the file(s) registered under #1 (statement | frontpage), unless the
+% document is a working version or not a main document (thesis plan and
+% similar), or the print/#1 toggle is off.  The file for the current language
+% is preferred, then the language-less one.
+\newcommand*{\@nt@printunlessworking}[1]{%
+  \ifdocworking{}{% Only print if provisional or final
     \ifmaindoc{% Skip thesis plan and similar documents
-      \iftoggle{/novathesis/print/statement}{% if statement toggle is on
-        \NTRunHook{statement/pre}%
-        \iffileadded[\@LSHORT]{statement}
-          {\PrintAddedFile[\@LSHORT]{statement}}
-          {\PrintAddedFile{statement}}%
-        \NTRunHook{statement/post}%
+      \iftoggle{/novathesis/print/#1}{%
+        \NTRunHook{#1/pre}%
+        \iffileadded[\@LSHORT]{#1}
+          {\PrintAddedFile[\@LSHORT]{#1}}
+          {\PrintAddedFile{#1}}%
+        \NTRunHook{#1/post}%
       }{}%
     }{}%
   }%
 }
 
-\newcommand*{\ntprintfrontpage}{%
-  \ifdocworking{}{% Only print institutional statement if provisional or final
-    \ifmaindoc{% Skip thesis plan and similar documents
-      \iftoggle{/novathesis/print/frontpage}{% if frontpage toggle is on
-        \NTRunHook{frontpage/pre}%
-        \iffileadded[\@LSHORT]{frontpage}
-          {\PrintAddedFile[\@LSHORT]{frontpage}}
-          {\PrintAddedFile{frontpage}}%
-        \NTRunHook{frontpage/post}%
-      }{}%
-    }{}%
-  }%
-}
+\newcommand*{\ntprintstatement}{\@nt@printunlessworking{statement}}
+\newcommand*{\ntprintfrontpage}{\@nt@printunlessworking{frontpage}}
 
 
 \newcommand{\ntprintaidisclose}{%
@@ -428,6 +421,39 @@
 % that "Annex I:" takes exactly as much space as its content requires.
 \newcommand{\@nt@naturalnumberlinebox}[2]{\leavevmode\hbox{#2}}
 
+% Writes into the .toc file the marker that makes the next chapter-level
+% entries read "<name>: <number> Title" (Appendix: A Title, Annex: I Title).
+% Memoir's \l@appendix routes through \l@chapapp, which uses \cftchapterpresnum
+% (not \cftappendixpresnum, which memoir never defines).  Using \addtocontents
+% embeds the command sequentially in the .toc file, so the prefix switches
+% correctly between the appendix and annex sections.
+%   #1 = name macro (\appendixname | \annexname)
+%   #2 = widest number, to size the number column (A: | VIII:)
+%   #3 = extra (protected) code to write after the marker, usually empty
+\newcommand*{\@nt@tocmarker@set}[3]{%
+  \addtocontents{toc}{%
+    \protect\renewcommand{\protect\cftchapterpresnum}%
+                         {\protect#1\protect\space}%
+    \protect\renewcommand{\protect\cftchapteraftersnum}{:}%
+    \protect\renewcommand{\protect\cftchapteraftersnumb}{\protect\space}%
+    \protect\settowidth{\protect\cftchapternumwidth}%
+      {\protect\cftchapterfont\protect#1\protect\space #2\ }%
+    #3%
+  }%
+}
+
+% Writes into the .toc file the marker that restores the memoir defaults for
+% any chapter-level entries that follow.  #1 = extra (protected) code.
+\newcommand*{\@nt@tocmarker@reset}[1]{%
+  \addtocontents{toc}{%
+    \protect\renewcommand{\protect\cftchapterpresnum}{}%
+    \protect\renewcommand{\protect\cftchapteraftersnum}{}%
+    \protect\renewcommand{\protect\cftchapteraftersnumb}{}%
+    \protect\setlength{\protect\cftchapternumwidth}{1.5em}%
+    #1%
+  }%
+}
+
 \newcommand*{\ntprintappendices}{%
   \iffileadded{appendix}{%
     \appendix%
@@ -438,25 +464,13 @@
     % depth via toclevel@appendix).  Set it to 1 so appendix chapters appear as
     % level-1 children of "Back Matter" (level 0).
     \expandafter\def\csname toclevel@appendix\endcsname{1}%
-    % Write a marker into the .toc file so that when \tableofcontents renders
-    % the appendix entries (next pass), \cftchapterpresnum is set to
-    % "\appendixname: " — producing "Appendix: A Title" in the TOC.
-    % Memoir's \l@appendix routes through \l@chapapp which uses
-    % \cftchapterpresnum (not \cftappendixpresnum, which memoir never defines).
-    % Using \addtocontents embeds the command sequentially in the .toc file,
-    % so the prefix switches correctly between appendix and annex sections.
+    % Write the .toc marker so that, when \tableofcontents renders the appendix
+    % entries (next pass), they read "Appendix: A Title".
     % Crucially, \@chapapp / \appendixname is NOT placed in \thechapter's
     % typeset branch: doing so would embed \bbl@ensure@english (or
     % \foreignlanguage) in the running-head mark, which calls \@ifnextchar*
     % and corrupts \reserved@a, breaking the next \chapter call.
-    \addtocontents{toc}{%
-      \protect\renewcommand{\protect\cftchapterpresnum}%
-                           {\protect\appendixname\protect\space}%
-      \protect\renewcommand{\protect\cftchapteraftersnum}{:}%
-      \protect\renewcommand{\protect\cftchapteraftersnumb}{\protect\space}%
-      \protect\settowidth{\protect\cftchapternumwidth}%
-        {\protect\cftchapterfont\protect\appendixname\protect\space A:\ }%
-    }%
+    \@nt@tocmarker@set{\appendixname}{A:}{}%
     % \thechapter typeset branch: bare letter "A" — safe in chapter headings,
     % running heads, and \IfStrEq comparisons (no babel-wrapped macro).
     % PDF-string branch: "\appendixname A" — appears in PDF bookmarks.
@@ -472,14 +486,7 @@
     \PrintAddedFile{appendix}%
     % If there are no annexes, reset now; if annexes follow, they will
     % overwrite \cftchapterpresnum with \annexname:\space anyway.
-    \iffileadded{annex}{}{%
-      \addtocontents{toc}{%
-        \protect\renewcommand{\protect\cftchapterpresnum}{}%
-        \protect\renewcommand{\protect\cftchapteraftersnum}{}%
-        \protect\renewcommand{\protect\cftchapteraftersnumb}{}%
-        \protect\setlength{\protect\cftchapternumwidth}{1.5em}%
-      }%
-    }%
+    \iffileadded{annex}{}{\@nt@tocmarker@reset{}}%
   }{}%
 }
 
@@ -489,19 +496,10 @@
     \nt@maybeaddappendixname%
     % Same toclevel@appendix key as for appendices (see comment above).
     \expandafter\def\csname toclevel@appendix\endcsname{1}%
-    % Same .toc-marker approach as \ntprintappendices, but switching the
-    % presnum to \annexname so annex entries read "Annex: I Title".
-    % The reset marker after the list restores defaults for any entries that
-    % might follow (e.g. if the document adds more chapter-level TOC entries).
-    \addtocontents{toc}{%
-      \protect\renewcommand{\protect\cftchapterpresnum}%
-                           {\protect\annexname\protect\space}%
-      \protect\renewcommand{\protect\cftchapteraftersnum}{:}%
-      \protect\renewcommand{\protect\cftchapteraftersnumb}{\protect\space}%
-      \protect\settowidth{\protect\cftchapternumwidth}%
-        {\protect\cftchapterfont\protect\annexname\protect\space VIII:\ }%
-      \protect\let\protect\chapternumberlinebox\protect\@nt@naturalnumberlinebox%
-    }%
+    % Same .toc marker as \ntprintappendices, with \annexname, so annex entries
+    % read "Annex: I Title"; the number box also gets its natural width.
+    \@nt@tocmarker@set{\annexname}{VIII:}%
+      {\protect\let\protect\chapternumberlinebox\protect\@nt@naturalnumberlinebox}%
     % \thechapter typeset branch: bare Roman numeral "I" — safe (no babel macro).
     % PDF-string branch: "\annexname I" — appears in PDF bookmarks.
     \renewcommand{\thechapter}{%
@@ -512,15 +510,8 @@
     % See \ntprintchapters: \PrintAddedFile already loops over every
     % registered annex file internally, so a single call suffices.
     \PrintAddedFile{annex}%
-    % Reset \cftchapterpresnum and \cftchapternumwidth to their memoir defaults
-    % so any chapter-level TOC entries after annexes are not affected.
-    \addtocontents{toc}{%
-      \protect\renewcommand{\protect\cftchapterpresnum}{}%
-      \protect\renewcommand{\protect\cftchapteraftersnum}{}%
-      \protect\renewcommand{\protect\cftchapteraftersnumb}{}%
-      \protect\setlength{\protect\cftchapternumwidth}{1.5em}%
-      \protect\let\protect\chapternumberlinebox\protect\mem@cft@hb@xt@%
-    }%
+    % Restore the memoir defaults for any chapter-level TOC entries after the annexes.
+    \@nt@tocmarker@reset{\protect\let\protect\chapternumberlinebox\protect\mem@cft@hb@xt@}%
   }{}%
 }
 
@@ -843,22 +834,21 @@
 }
 
 
+% Typesets the contents of the copyright page.  The caller is responsible for
+% the "main document" and print/copyright checks (\ntprintcopyright does both),
+% so they are not repeated here.
 \newcommand*{\ntprintcopyrightpage}{%
-  \ifmaindoc{% only print if a main document
-    \iftoggle{/novathesis/print/copyright}{% if copuyright toggle is on
-      \InputIfFileExistsInDirsTF {copyright.clo}
-        {
-          {\DIRSCHOOLS/\@UNIV/\@SCHL},
-          {\DIRSCHOOLS/\@UNIV},
-          {\DIRSTYFILES},
-        }
-        {}
-        {
-          \ClassError{novathesis}
-                     {No 'copyright.clo' file was found!}{}
-        }
-    }{}%
-  }{}
+  \InputIfFileExistsInDirsTF {copyright.clo}
+    {
+      {\DIRSCHOOLS/\@UNIV/\@SCHL},
+      {\DIRSCHOOLS/\@UNIV},
+      {\DIRSTYFILES},
+    }
+    {}
+    {
+      \ClassError{novathesis}
+                 {No 'copyright.clo' file was found!}{}
+    }
 }
 
 
@@ -1388,10 +1378,20 @@
   % \typeout{XXX [\GetDocAuthor(name)]}
   % \typeout{XXX [\GetDocTitle(\@LANG@MAIN,main,plain)]}
   % \typeout{XXX [\GetDocTitle(\@LANG@MAIN,sub,plain)]}
-  \hypersetup{%
-    pdfauthor={\GetDocAuthor(name)},
-    pdftitle={\GetDocTitle(\@LANG@MAIN,main,plain)},
-    pdfsubject={\GetDocTitle(\@LANG@MAIN,sub,plain)},
+  % With PDF/A (pdfx, docstatus=final) the title, author and subject come from
+  % the .xmpdata file written in nt-packages.sty, and hyperref refuses to set
+  % them again ("Option 'pdftitle' has already been used, setting the option
+  % has no effect"), so only set them here when pdfx is not loaded.
+  \@ifpackageloaded{pdfx}{}{%
+    \hypersetup{%
+      pdfauthor={\GetDocAuthor(name)},
+      pdftitle={\GetDocTitle(\@LANG@MAIN,main,plain)},
+    }%
+    % The subtitle is optional: asking for one that was never set would put
+    % the error message itself into the PDF's Subject.
+    \IfMemVoidTF{DocTitle}{\@LANG@MAIN,sub,plain}{}{%
+      \hypersetup{pdfsubject={\GetDocTitle(\@LANG@MAIN,sub,plain)}}%
+    }%
   }
 
   %--------------------------------
