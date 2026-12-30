@@ -4,7 +4,7 @@ This document summarizes the changes and improvements made to the **nova**thesis
 
 ---
 
-## v8.7.0 (2026-12-30)
+## v8.7.0 — Bowerbird: Tidying the Nest (2026-12-30)
 
 ### What was fixed
 *   **PDF/A builds had no Subject in the PDF metadata.** The subtitle is now written to it ([#622](https://github.com/joaomlourenco/novathesis/issues/622)).
