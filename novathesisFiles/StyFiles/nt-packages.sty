@@ -284,7 +284,10 @@
       \immediate\openout\@nt@xmp@out=\jobname.xmpdata
       \immediate\write\@nt@xmp@out{\string\Title{\GetDocTitle(\@LANG@MAIN,main,plain)}}%
       \immediate\write\@nt@xmp@out{\string\Author{\GetDocAuthor(name)}}%
-      \immediate\write\@nt@xmp@out{\string\Subject{\GetDocTitle(\@LANG@MAIN,sub,plain)}}%
+      % The subtitle is optional: asking for one that was never set is an error
+      \IfMemVoidTF{DocTitle}{\@LANG@MAIN,sub,plain}{}{%
+        \immediate\write\@nt@xmp@out{\string\Subject{\GetDocTitle(\@LANG@MAIN,sub,plain)}}%
+      }%
       \immediate\write\@nt@xmp@out{\string\Language{\@LANG@MAIN}}%
       \immediate\closeout\@nt@xmp@out
       % Pre-load luatex85 before pdfx so the pdfminorversion check is correct

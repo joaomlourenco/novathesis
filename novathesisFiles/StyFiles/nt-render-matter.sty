@@ -1386,7 +1386,11 @@
     \hypersetup{%
       pdfauthor={\GetDocAuthor(name)},
       pdftitle={\GetDocTitle(\@LANG@MAIN,main,plain)},
-      pdfsubject={\GetDocTitle(\@LANG@MAIN,sub,plain)},
+    }%
+    % The subtitle is optional: asking for one that was never set would put
+    % the error message itself into the PDF's Subject.
+    \IfMemVoidTF{DocTitle}{\@LANG@MAIN,sub,plain}{}{%
+      \hypersetup{pdfsubject={\GetDocTitle(\@LANG@MAIN,sub,plain)}}%
     }%
   }
 
