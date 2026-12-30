@@ -1,8 +1,19 @@
-# novathesis Template Changelog (v1.0.0 - v8.6.1)
+# novathesis Template Changelog (v1.0.0 - v8.7.0)
 
-This document summarizes the changes and improvements made to the **nova**thesis template from version **1.0.0** to the current version **8.6.1**.
+This document summarizes the changes and improvements made to the **nova**thesis template from version **1.0.0** to the current version **8.7.0**.
 
 ---
+
+## v8.7.0 (2026-12-30)
+
+### What was fixed
+*   **PDF/A builds had no Subject in the PDF metadata.** The subtitle is now written to it ([#622](https://github.com/joaomlourenco/novathesis/issues/622)).
+*   **A document without a subtitle got an error message as the Subject of its draft PDF** ([#624](https://github.com/joaomlourenco/novathesis/issues/624)).
+*   **The warnings `Option 'pdftitle' / 'pdfauthor' / 'pdfsubject' has already been used`** no longer appear in final builds ([#622](https://github.com/joaomlourenco/novathesis/issues/622)).
+*   **The warning `the document class provides 'nt-spine'`** no longer appears in LuaLaTeX builds ([#623](https://github.com/joaomlourenco/novathesis/issues/623)).
+
+### Internal
+*   Removed duplicated code from `nt-render-matter.sty`, with no change in output ([#621](https://github.com/joaomlourenco/novathesis/issues/621)).
 
 ## v8.6.1 (2026-11-27)
 
