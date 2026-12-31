@@ -265,10 +265,9 @@
     breaklinks=true,
     colorlinks=true,
     hypertexnames=true,     % prevents duplicate PDF destinations from memoir's double caption rendering
-    pdfdisplaydoctitle=true,
     unicode=true,
   }{hyperref}
-  % ── PDF/A-2b archival output (single-pass) ────────────────────────
+  % ── PDF/A-2b archival output ──────────────────────────────────────
   % When docstatus=final and pdfa=true (the default), load pdfx[a-2b]
   % BEFORE hyperref so pdfx controls the PDF version and XMP metadata.
   %
@@ -280,6 +279,10 @@
   \ifdocfinal{%
     \iftoggle{/novathesis/pdfa}{%
       % Write XMP metadata file for pdfx (cover data available from 3_cover.tex)
+      % pdfx builds the XMP packet as it loads, long before the abstracts are
+      % read, so the keywords are those the previous run saved (nt-render-matter).
+      \def\@nt@pdfx{}% flag: pdfx owns the PDF metadata
+      \InputIfFileExists{\jobname.ntkw}{}{}%
       \newwrite\@nt@xmp@out
       \immediate\openout\@nt@xmp@out=\jobname.xmpdata
       \immediate\write\@nt@xmp@out{\string\Title{\GetDocTitle(\@LANG@MAIN,main,plain)}}%
@@ -288,15 +291,26 @@
       \IfMemVoidTF{DocTitle}{\@LANG@MAIN,sub,plain}{}{%
         \immediate\write\@nt@xmp@out{\string\Subject{\GetDocTitle(\@LANG@MAIN,sub,plain)}}%
       }%
+      \ifdefined\ntpdfkeywords
+        \ifx\ntpdfkeywords\@empty\else
+          \@nt@makexmpkeywords
+          \immediate\write\@nt@xmp@out{\string\Keywords{\unexpanded\expandafter{\@nt@xmpkeywords}}}%
+        \fi
+      \fi
       \immediate\write\@nt@xmp@out{\string\Language{\@LANG@MAIN}}%
       \immediate\closeout\@nt@xmp@out
       % Pre-load luatex85 before pdfx so the pdfminorversion check is correct
       \@ifpackageloaded{luatex85}{}{\RequirePackage{luatex85}}%
       \RequirePackage[a-2b]{pdfx}%    % sets PDF/A-2b and embeds XMP metadata
+      % The info dict Keywords are written by nt-render-matter; without this a
+      % single keyword would make pdfx write them too, repeating the key
+      \ifxetex\else\global\let\pdfx@pdfKeywords\@empty\fi
     }{}%
   }{}%
   % ── hyperref ──────────────────────────────────────────────────────
   \RequirePackage{hyperref}           % PDF hyperlinks, metadata & bookmarks
+  % pdfx writes /ViewerPreferences itself; asking hyperref too repeats the key
+  \@ifpackageloaded{pdfx}{}{\hypersetup{pdfdisplaydoctitle=true}}%
   \RequirePackage{fix-hyperref}       % Patches hyperref immediately after loading
   \RequirePackage{bookmark}           % Extends hyperref bookmarks
 

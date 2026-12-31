@@ -1133,41 +1133,93 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Keywords
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% The keywords are only known once the abstracts are typeset, which is too late
+% both for pdfx (the XMP packet is built as it loads) and for hyperref (the info
+% dictionary is closed at the first page).  So they are saved at the end of the
+% run, in <jobname>.ntkw, and the next run applies them:
+%   * with pdfx (PDF/A): nt-packages.sty passes them to pdfx for the XMP data,
+%     and the info dictionary entry is written here, which pdfx does not do
+%     when there is more than one keyword;
+%   * without it: they are handed to hyperref at the start of the document.
+\ExplSyntaxOn
+\tl_new:N \g__nt_pdfkw_tl
+\tl_new:N \l__nt_pdfkw_tl
+\seq_new:N \l__nt_pdfkw_seq
+\iow_new:N \g__nt_pdfkw_iow
+
+% The list, with its \sep turned into commas, in \l__nt_pdfkw_tl
+\cs_new_protected:Npn \__nt_pdfkw_commas:n #1
+  {
+    \tl_set:Nn \l__nt_pdfkw_tl {#1}
+    \tl_replace_all:Nnn \l__nt_pdfkw_tl { \sep } { ,~ }
+  }
+\cs_generate_variant:Nn \__nt_pdfkw_commas:n { V }
+
+% #1: the argument of \keywords, for the main language
+\cs_new_protected:Npn \@nt@setpdfkeywords #1
+  {
+    \seq_set_split:Nnn \l__nt_pdfkw_seq { \and } {#1}
+    \seq_set_map_e:NNn \l__nt_pdfkw_seq \l__nt_pdfkw_seq { \text_purify:n {##1} }
+    \tl_set:Ne \l__nt_pdfkw_tl { \seq_use:Nn \l__nt_pdfkw_seq { \sep } }
+    % plain text is saved and read back as TeX code: escape \%, \# & co. again
+    \regex_replace_all:nnN { ( \cO[\#\$\%\&\_\{\}] ) } { \c{\1} } \l__nt_pdfkw_tl
+    \tl_gset_eq:NN \g__nt_pdfkw_tl \l__nt_pdfkw_tl
+    \cs_if_exist:NT \@nt@pdfx
+      {
+        \__nt_pdfkw_commas:V \g__nt_pdfkw_tl
+        \exp_args:NNV \pdfstringdef \@nt@pdfkwds \l__nt_pdfkw_tl
+        \sys_if_engine_luatex:T { \pdfextension info { /Keywords (\@nt@pdfkwds) } }
+        \sys_if_engine_pdftex:T { \pdfinfo { /Keywords (\@nt@pdfkwds) } }
+      }
+  }
+
+% The list in the form pdfx accepts in .xmpdata, in \@nt@xmpkeywords: it fails
+% on most commands (math, for one) and needs a plain \#, \_ and \$
+\cs_new_protected:Npn \@nt@makexmpkeywords
+  {
+    \tl_set:No \l__nt_pdfkw_tl { \ntpdfkeywords }
+    \regex_replace_all:nnN { \c{.*} } { \c{string} \0 } \l__nt_pdfkw_tl
+    \regex_replace_all:nnN { \c{string} ( \c{sep|LaTeX|TeX|\&|\%|\{|\}} ) } { \1 }
+      \l__nt_pdfkw_tl
+    \regex_replace_all:nnN { \c{string} \c{\#} } { \c{string} \cO\# } \l__nt_pdfkw_tl
+    \regex_replace_all:nnN { \c{string} \c{\_} } { \c{string} \cO\_ } \l__nt_pdfkw_tl
+    \regex_replace_all:nnN { \c{string} \c{\$} } { \c{string} \cO\$ } \l__nt_pdfkw_tl
+    \cs_set_eq:NN \@nt@xmpkeywords \l__nt_pdfkw_tl
+  }
+
+\cs_new_protected:Npn \@nt@applypdfkeywords
+  {
+    \InputIfFileExists { \c_sys_jobname_str .ntkw } { } { }
+    \cs_if_exist:NT \ntpdfkeywords
+      {
+        \__nt_pdfkw_commas:V \ntpdfkeywords
+        \use:e
+          { \exp_not:N \hypersetup { pdfkeywords = { \exp_not:V \l__nt_pdfkw_tl } } }
+      }
+  }
+
+\cs_new_protected:Npn \@nt@savepdfkeywords
+  {
+    \str_if_eq:eeF
+      { \cs_if_exist:NT \ntpdfkeywords { \exp_not:o { \ntpdfkeywords } } }
+      { \exp_not:V \g__nt_pdfkw_tl }
+      { \msg_warning:nn { novathesis } { pdf-keywords-changed } }
+    \iow_open:Nn \g__nt_pdfkw_iow { \c_sys_jobname_str .ntkw }
+    \iow_now:Ne \g__nt_pdfkw_iow
+      { \token_to_str:N \gdef \token_to_str:N \ntpdfkeywords { \exp_not:V \g__nt_pdfkw_tl } }
+    \iow_close:N \g__nt_pdfkw_iow
+  }
+\msg_new:nnn { novathesis } { pdf-keywords-changed }
+  { The~PDF~keywords~have~changed.~Rerun~to~get~them~right. }
+\ExplSyntaxOff
+\AtEndDocument{\@nt@savepdfkeywords}
+
 \providecommand{\keywords}[1]{%
     \NTRunHook{keywords/pre}%
     % \NTRunHook{keywords/#1/pre}%
     \def\and{\unskip\MemGetDefault{KeywordsSep}[]{\@LSHORT}}%
     % \def\and{{\textperiodcentered} }%
-    % Store comma-separated plain-text copy for PDF metadata.
-    % \MemSet* is global (prop_gput), so storage survives the \begingroup.
-    \begingroup
-      \def\and{, }%
-      \MemSet*{DocKeywords}{\@LSHORT}{#1}%
-    \endgroup
-    % Set the PDF info dict Keywords entry here (outside any group) so the
-    % expanded string \@nt@pdfkwds is available at macro expansion time.
-    %
-    % WHY NOT \hypersetup: hyperref writes /Keywords via \PDF@FinishDoc, which
-    % runs at the FIRST-PAGE shipout (hook shipout/firstpage). In novathesis the
-    % abstract/keywords pages come after the first page, so \hypersetup called
-    % here would be silently ignored (the option is disabled by then).
-    %
-    % Both \pdfextension info (LuaLaTeX) and \pdfinfo (pdfLaTeX) accumulate
-    % info-dict entries; the last value for each key wins when the PDF is
-    % finalised. Calling here (body time, after the first shipout) correctly
-    % overwrites the empty /Keywords entry written by hyperref at first-page
-    % shipout. XeLaTeX would need a \special{pdf:info ...} equivalent.
-    \IfStrEq{\@LSHORT}{\@LANG@MAIN}{%
-      \begingroup
-        \def\and{, }%
-        \protected@edef\@nt@pdfkwds{\MemGet{DocKeywords}{\@LANG@MAIN}}%
-        \ifluatex
-          \pdfextension info{/Keywords(\@nt@pdfkwds)}%
-        \else\ifpdftex
-          \pdfinfo{/Keywords(\@nt@pdfkwds)}%
-        \fi\fi
-      \endgroup
-    }{}%
+    \IfStrEq{\@LSHORT}{\@LANG@MAIN}{\@nt@setpdfkeywords{#1}}{}% PDF metadata
     \par\addvspace\baselineskip\noindent%
     \begingroup%
     \MemGetDefault{KeywordsStringPrefix}[]{\@LSHORT}%
@@ -1387,6 +1439,7 @@
       pdfauthor={\GetDocAuthor(name)},
       pdftitle={\GetDocTitle(\@LANG@MAIN,main,plain)},
     }%
+    \@nt@applypdfkeywords
     % The subtitle is optional: asking for one that was never set would put
     % the error message itself into the PDF's Subject.
     \IfMemVoidTF{DocTitle}{\@LANG@MAIN,sub,plain}{}{%
