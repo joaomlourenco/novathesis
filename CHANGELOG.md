@@ -4,6 +4,11 @@ This document summarizes the changes and improvements made to the **nova**thesis
 
 ---
 
+## Unreleased
+
+### What was fixed
+*   **`make` failed with "Permission denied" in theses synced through Overleaf**, which drops the execute permission of the `.Build/*.sh` scripts. The `Makefile` now calls them through `sh`.
+
 ## v8.7.0 — Bowerbird: Tidying the Nest (2026-12-30)
 
 ### What was fixed
