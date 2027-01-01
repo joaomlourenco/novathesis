@@ -26,6 +26,7 @@
   ]
   \renewcommand*{\FontPrettyName}{TeX Gyre Pagella (Palatino)}
   \IfFontExistsTF{texgyrepagella-math.otf}{
+    \RequirePackage{unicode-math}
     \setmathfont{texgyrepagella-math.otf}% by file name, for XeTeX
     \renewcommand*{\FontPrettyNameMath}{TeX Gyre Pagella Math}
   }{}
