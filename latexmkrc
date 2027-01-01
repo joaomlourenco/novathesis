@@ -51,6 +51,19 @@ $recorder = 1;
 # 1=pdflatex  4=lualatex  5=xelatex
 $pdf_mode = 4;
 
+# XeLaTeX PDF/A: pdfx has xdvipdfmx read the XMP metadata (pdfa.xmpi) by bare
+# name, but it is written next to the other auxiliary files: search there too,
+# or the PDF gets no metadata at all.
+$xdvipdfmx = 'internal nt_xdvipdfmx %D %S';
+sub nt_xdvipdfmx {
+    my ($pdf, $xdv) = @_;
+    my (undef, $dir) = fileparse($xdv);
+    # an absolute path: kpathsea does not search a bare relative one
+    require File::Spec;
+    local $ENV{TEXINPUTS} = File::Spec->rel2abs($dir) . ':' . ($ENV{TEXINPUTS} // '');
+    return system('xdvipdfmx', '-E', '-o', $pdf, $xdv);
+}
+
 # ── Bibliography: biblatex + biber ───────────────────────────────────────────
 $bibtex_use = 2;  # run biber; also delete .bbl on latexmk -C
 
