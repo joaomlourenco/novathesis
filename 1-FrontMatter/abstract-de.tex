@@ -17,13 +17,13 @@ Die Reihenfolge der Abstracts variiert je nach Schule. Wenn Ihre Schule speziell
 Diese Reihenfolge kann jedoch angepasst werden, indem der Datei \verb+5_packages.tex+ eines der folgenden Elemente hinzugefügt wird.
 
 \begin{verbatim}
-    \ntsetup{abstractorder={<LANG_1>,...,<LANG_N>}}
-    \ntsetup{abstractorder={<MAIN_LANG>={<LANG_1>,...,<LANG_N>}}}
+    \ntsetup{abstract/order={<LANG_1>,...,<LANG_N>}}
+    \ntsetup{abstract/order={<MAIN_LANG>={<LANG_1>,...,<LANG_N>}}}
 \end{verbatim}
 
 Verwenden Sie zum Beispiel für ein auf Deutsch verfasstes Hauptdokument mit Zusammenfassungen auf Deutsch, Englisch und Italienisch (in dieser Reihenfolge):
 \begin{verbatim}
-    \ntsetup{abstractorder={de={de,en,it}}}
+    \ntsetup{abstract/order={de={de,en,it}}}
 \end{verbatim}
 
 Inhaltlich sollten die Abstracts eine Seite nicht überschreiten und können folgende Fragen beantworten (unbedingt an die Gepflogenheiten Ihres Fachgebietes anpassen):

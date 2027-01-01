@@ -191,14 +191,14 @@
 % The order for abstracts for the main language
 % The order for abstracts for a specific language
 %
-%     DEFAULTS: for language 'en': abstractorder <- {en={en,pt}}
-%               for language 'L' : abstractorder <- {L={L,en}}
+%     DEFAULTS: for language 'en': abstract/order <- {en={en,pt}}
+%               for language 'L' : abstract/order <- {L={L,en}}
 %.............................................................
 %
 %     See \ntsetup{lang=pt} above for the list of valid languages
 %-------------------------------------------------------------
-% \ntsetup{abstractorder={en,pt,zhs,zht}} % with Simplified and Traditional Chinese abstracts
-% \ntsetup{abstractorder={en,pt,uk,gr}}   % With Ukrainian (cyrillic) abstract
+% \ntsetup{abstract/order={en,pt,zhs,zht}} % with Simplified and Traditional Chinese abstracts
+% \ntsetup{abstract/order={en,pt,uk,gr}}   % With Ukrainian (cyrillic) abstract
 
 
 
@@ -232,26 +232,28 @@
 %-------------------------------------------------------------
 % The color for the hyperlinks (URLs, cross references, citations)
 %
-%     DEFAULT: color/links <- a customized dark blue color
+%     DEFAULT: style/links/color <- a customized dark blue color
+%     (formerly color/links, which still works)
 %.............................................................
 %
 %     For the list of valid color names, take a look at the "xcolor"
 %     package documentation, namely the "svgname" colors
 %-------------------------------------------------------------
-% \ntsetup{color/links=SteelBlue}
+% \ntsetup{style/links/color=SteelBlue}
 
 
 
 %-------------------------------------------------------------
 % The color for the glossary managed hyperlinks (glossary, symbols, etc)
 %
-%     DEFAULT: color/glossaries/gls <- black
+%     DEFAULT: glossaries/gls/color <- None
+%     (formerly color/glossaries/gls, which still works)
 %.............................................................
 %
 %     For the list of valid color names, take a look at the "xcolor"
 %     package documentation, namely the "svgname" colors
 %-------------------------------------------------------------
-% \ntsetup{color/glossaries/gls=SteelBlue}
+% \ntsetup{glossaries/gls/color=SteelBlue}
 
 
 
@@ -296,11 +298,11 @@
 
 %-------------------------------------------------------------
 % Include the table of contents in the table of contents
-%     DEFAULT: tocintoc <- true
+%     DEFAULT: print/tocintoc <- true
 %.............................................................
 %
 %-------------------------------------------------------------
-% \ntsetup{tocintoc=false}
+% \ntsetup{print/tocintoc=false}
 
 
 
@@ -399,14 +401,14 @@
 % algorithms, listings, or any custom one \ntaddlistof registers -- see
 % 0-Config/6_list_of.tex) without commenting out their \ntaddlistof line.
 %
-%     DEFAULT: listof/skip <- empty (print everything that was \ntaddlistof'd)
+%     DEFAULT: print/otherlists/skip <- empty (print everything that was \ntaddlistof'd)
 %.............................................................
 %
 %     "glossaries" is also a valid entry here: it is just a friendlier
 %     spelling of \ntsetup{print/glossaries=false} above, since glossaries
 %     aren't registered via \ntaddlistof in the first place.
 %-------------------------------------------------------------
-% \ntsetup{listof/skip={listoftables,listofalgorithms,glossaries}}
+% \ntsetup{print/otherlists/skip={listoftables,listofalgorithms,glossaries}}
 
 
 
@@ -557,6 +559,7 @@
 % \ntsetup{style/accent/color=black}
 
 
+
 %-------------------------------------------------------------
 % The language for the cover page (and front page)
 %     DEFAULT: lang/cover <- lang/main  (the same as the main language)
@@ -597,4 +600,4 @@
 %         spine —> print red boxes around spine elements
 %-------------------------------------------------------------
 % \ntsetup{debug={cover,spine}}
-% \ntsetup{debug/color/grid=cyan}
+% \ntsetup{debug/grid/color=cyan}

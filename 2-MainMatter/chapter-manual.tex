@@ -336,12 +336,12 @@ commented-out lines show available values as documentation:
 \ntsetup{style/accent/color=black}
 \end{latexcode}
 
-  \item[\texttt{color/links}] Color of hyperlinks in \texttt{screen} media.
+  \item[\texttt{style/links/color}] Color of hyperlinks in \texttt{screen} media.
     Default: a dark blue.  Any color name from the
     \texttt{xcolor} package works.
 \begin{latexcode}
-\ntsetup{color/links=SteelBlue}
-\ntsetup{color/links=black}   % effectively disables colored links
+\ntsetup{style/links/color=SteelBlue}
+\ntsetup{style/links/color=black}   % effectively disables colored links
 \end{latexcode}
 
   \item[\texttt{style/url}] URL font style.
@@ -463,7 +463,7 @@ generated PDF.  Many have defaults that vary with \texttt{school} and \texttt{do
 \ntsetup{print/glossaries=false}        % do not print
 \end{latexcode}
 
-  \item[\texttt{listof/skip}] Skip individual ``list of \ldots'' entries
+  \item[\texttt{print/otherlists/skip}] Skip individual ``list of \ldots'' entries
     (\texttt{listoffigures}, \texttt{listoftables}, \texttt{listofalgorithms},
     \texttt{listoflistings}, or any custom name \verb!\ntaddlistof! registers
     in \verb!0-Config/6_list_of.tex!) without commenting out their
@@ -472,7 +472,7 @@ generated PDF.  Many have defaults that vary with \texttt{school} and \texttt{do
     since glossaries aren't registered via \verb!\ntaddlistof! at all.
     Default: empty (nothing skipped).
 \begin{latexcode}
-\ntsetup{listof/skip={listoftables,listofalgorithms,glossaries}}
+\ntsetup{print/otherlists/skip={listoftables,listofalgorithms,glossaries}}
 \end{latexcode}
 
   \item[\texttt{abstract/title}] Print the work title with each abstract,
@@ -494,12 +494,12 @@ generated PDF.  Many have defaults that vary with \texttt{school} and \texttt{do
 %%-----------------------------------------------------------------------
 
 \begin{description}
-  \item[\texttt{abstractorder}]\ntindex[configuration!abstractorder]{} Ordered list of languages for the abstract
+  \item[\texttt{abstract/order}]\ntindex[configuration!abstract/order]{} Ordered list of languages for the abstract
     sequence.  Default: \texttt{\{lang, en\}} when \texttt{lang}$\neq$\texttt{en};
     otherwise \texttt{\{en, pt\}}.
 \begin{latexcode}
-\ntsetup{abstractorder={en,pt}}
-\ntsetup{abstractorder={en,pt,uk,gr}}   % add Ukrainian & Greek
+\ntsetup{abstract/order={en,pt}}
+\ntsetup{abstract/order={en,pt,uk,gr}}   % add Ukrainian & Greek
 \end{latexcode}
 
   \item[\texttt{lang/cover}]\ntindex[configuration!lang/cover]{} Language for the cover and front page.
@@ -655,8 +655,8 @@ label in the margin.
 %%-----------------------------------------------------------------------
 
 \begin{latexcode}
-% Hyperlink color for glossary entries (default: black)
-\ntsetup{color/glossaries/gls=SteelBlue}
+% Hyperlink color for glossary entries (default: None)
+\ntsetup{glossaries/gls/color=SteelBlue}
 
 % Show back-references in glossary entries (default: true)
 \ntsetup{glossaries/list/reverse=false}
@@ -671,7 +671,7 @@ label in the margin.
 \ntsetup{glossaries/titles={symbols=List of Symbols}}
 
 % Include the Table of Contents as an entry in itself (default: true)
-\ntsetup{tocintoc=false}
+\ntsetup{print/tocintoc=false}
 
 % Book spine width (default: 1cm)
 \ntsetup{spine/width=2cm}
@@ -679,6 +679,14 @@ label in the margin.
 % Debug helpers (print grid and bounding boxes on cover/spine)
 \ntsetup{debug={cover,spine}}
 \end{latexcode}
+
+Some options were renamed in version 8.8.0.  The former names still work:
+\texttt{color/links} (now \texttt{style/links/color}),
+\texttt{color/glossaries/gls} (\texttt{glossaries/gls/color}),
+\texttt{abstractorder} (\texttt{abstract/order}), \texttt{tocintoc}
+(\texttt{print/tocintoc}), \texttt{listof/skip}
+(\texttt{print/otherlists/skip}) and \texttt{debug/color/grid}
+(\texttt{debug/grid/color}).
 
 \paragraph{Letter-group headings.} Glossary, acronym, and symbols lists are
 always alphabetically grouped by first letter, but by default no heading is
@@ -1186,7 +1194,7 @@ Place \verb!.bib! files in \verb!4-Bibliography/!.
 \end{latexcode}
 
 The order in which abstracts appear is controlled by
-\verb!\ntsetup{abstractorder=...}! (Section~\ref{sub:language_options}).
+\verb!\ntsetup{abstract/order=...}! (Section~\ref{sub:language_options}).
 
 %%-----------------------------------------------------------------------
 \subsection{Glossaries, Acronyms, and Symbols}

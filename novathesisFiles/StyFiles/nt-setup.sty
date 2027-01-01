@@ -21,8 +21,8 @@
 % Define DEFAULT corollaryUES for COVER and COPYRIGHT languages
 %     and HYPERLINK color
 \ntsetup{lang = \option{/novathesis/lang/main},
-         color/links = DarkBlue,
-         color/glossaries/gls = None,
+         style/links/color = DarkBlue,
+         glossaries/gls/color = None,
 }
 
 % \NTRunHook{memoir}
@@ -557,7 +557,7 @@
 % ("Can'tmakelistoflistings.").  Not worth an ExplSyntax block here.
 \newcommand*{\ntaddlistof}[2][]{%
   % #2 = the list of SOMETHING without the initial "\"
-  \ifoptioncontains{/novathesis/listof/skip}{#2}{}{%
+  \ifoptioncontains{/novathesis/print/otherlists/skip}{#2}{}{%
   \@ifmtarg{#1}{%
     \edef\@listofat{\option{/novathesis/print/otherlists}}%
   }{%
@@ -776,10 +776,10 @@
   }
 
 \cs_new_protected:Npn \myprintglossaries
-  { % "glossaries" in listof/skip is just a friendlier spelling of
+  { % "glossaries" in print/otherlists/skip is just a friendlier spelling of
     % print/glossaries=false -- there being no \ntaddlistof entry for
     % glossaries to skip in the first place, unlike listoffigures & co.
-    \ifoptioncontains {/novathesis/listof/skip} {glossaries}
+    \ifoptioncontains {/novathesis/print/otherlists/skip} {glossaries}
       { \ntsetup{print/glossaries=false} }
       { }
     % ignore if no glossaries were defined
@@ -974,7 +974,7 @@
 \makeevenfoot{novathesis@frontmatter}{}{\thepage}{}
 
 \ifoptionequal{/novathesis/media}{paper}{
-  \ntsetup{color/links=Black}
+  \ntsetup{style/links/color=Black}
   \openright
 }{
   \openany

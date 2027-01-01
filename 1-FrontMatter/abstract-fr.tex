@@ -17,13 +17,13 @@ L'ordre des résumés varie selon l'école. Si votre école a des règles spéci
 Cependant, cet ordre peut être personnalisé en ajoutant l'un des éléments suivants au fichier \verb+5_packages.tex+.
 
 \begin{verbatim}
-    \ntsetup{abstractorder={<LANG_1>,...,<LANG_N>}}
-    \ntsetup{abstractorder={<MAIN_LANG>={<LANG_1>,...,<LANG_N>}}}
+    \ntsetup{abstract/order={<LANG_1>,...,<LANG_N>}}
+    \ntsetup{abstract/order={<MAIN_LANG>={<LANG_1>,...,<LANG_N>}}}
 \end{verbatim}
 
 Par exemple, pour un document principal rédigé en allemand avec des résumés rédigés en allemand, anglais et italien (dans cet ordre), utilisez:
 \begin{verbatim}
-    \ntsetup{abstractorder={de={de,en,it}}}
+    \ntsetup{abstract/order={de={de,en,it}}}
 \end{verbatim}
 
 Concernant son contenu, les résumés ne doivent pas dépasser une page et peuvent répondre aux questions suivantes (il est indispensable de s'adapter aux pratiques habituelles de votre domaine scientifique):

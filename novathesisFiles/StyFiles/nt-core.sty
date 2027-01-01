@@ -678,7 +678,7 @@
 
 
 % ── Abstract order accumulator ────────────────────────────────────────
-% abstractorder={lang=order-list} (or abstractorder={order-list}) entries
+% abstract/order={lang=order-list} (or abstract/order={order-list}) entries
 % are collected in \g__nt_abstractorder_seq and applied once by
 % \@setabstractorder (called from nt-setup.sty after options are frozen).
 \seq_new:N \g__nt_abstractorder_seq
@@ -906,7 +906,7 @@
 % rendering and loads after this file, so it wins. Neither this file nor
 % the old options.sty-based one before it ever bridged the two.
 \NTOptNewLength{spine/width}{0pt}
-\NTOptNewCmd{abstractorder}{\@addtoabstractorder{#1}}
+\NTOptNewCmd{abstract/order}{\@addtoabstractorder{#1}}
 \NTOptNewChoice{abstract/title}{none, before, after}{none} % where to print the work title in abstracts
 \NTOptNewChoice{abstract/title/align}{left, center, right}{center} % alignment of the default title block
 \NTOptNewValue{schoolgiven}{}
@@ -943,13 +943,13 @@
 % false = print an error; true = print only a warning and use a font that ships with TeX Live.
 \NTOptNewChoice{style/font/fallback}{false, true}{false}
 \NTOptNewCmd{style/url}{\AfterPreamble{\urlstyle{#1}}}
-\NTOptNewCmd{color/links}
+\NTOptNewCmd{style/links/color}
   {
     \@ifpackageloaded{hyperref}%
       {\hypersetup{allcolors=#1}}%
       {\PassOptionsToPackage{allcolors=#1}{hyperref}}%
   }
-\NTOptNewCmd{color/glossaries/gls}
+\NTOptNewCmd{glossaries/gls/color}
   {
     \AtEndPreamble{%
       \IfStrEq{#1}{None}{%
@@ -959,6 +959,13 @@
       }%
     }%
   }
+% Former names, still accepted
+\NTOptNewAlias{abstractorder}{abstract/order}
+\NTOptNewAlias{color/links}{style/links/color}
+\NTOptNewAlias{color/glossaries/gls}{glossaries/gls/color}
+\NTOptNewAlias{listof/skip}{print/otherlists/skip}
+\NTOptNewAlias{tocintoc}{print/tocintoc}
+\NTOptNewAlias{debug/color/grid}{debug/grid/color}
 % LANGUAGES
 \NTOptNewList{lang/extra}{}
 \NTOptNewList{lang/all}{\@nt@alllangs}
@@ -984,7 +991,7 @@
 % custom name) plus "glossaries", special-cased to force
 % print/glossaries=false instead (see \myprintglossaries in nt-setup.sty) --
 % there being no \ntaddlistof entry for glossaries to skip in the first place.
-\NTOptNewList{listof/skip}{}
+\NTOptNewList{print/otherlists/skip}{}
 \NTOptNewToggle{print/frontpage}{false}
 \NTOptNewToggle{print/copyright}{true}
 \NTOptNewToggle{print/timestamp}{true}
@@ -1031,13 +1038,13 @@
 % type name nor the title text may contain a literal "," or "=" (the parser
 % is a simple split, not a full tokenizer).
 \NTOptNewValue{glossaries/titles}{}
-\NTOptNewToggle{tocintoc}{true}
+\NTOptNewToggle{print/tocintoc}{true}
 \NTOptNewToggle{pdfa}{true}  % auto-enable PDF/A-2b when docstatus=final
 % NUMBERING
 \NTOptNewChoice{numbering/floats}{chapter, sequential}{chapter}
 % DEBUG
 \NTOptNewList{debug}{}         % cover, index, spine
-\NTOptNewValue{debug/color/grid}{orange}   % \debuggrid's auto-triggered color (debug=cover)
+\NTOptNewValue{debug/grid/color}{orange}   % \debuggrid's auto-triggered color (debug=cover)
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

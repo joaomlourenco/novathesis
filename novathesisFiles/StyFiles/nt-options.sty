@@ -245,11 +245,20 @@
 % after its declaration, exactly like the old file did with a plain
 % "key = value" line after "key/.new cmd = {...}". Never mirrored into
 % \option{} -- confirmed by grep that none of the six old ".new cmd"
-% options (school, lang, style/url, color/links, color/glossaries/gls,
-% abstractorder) are ever read back that way.
+% options (school, lang, style/url, style/links/color, glossaries/gls/color,
+% abstract/order) are ever read back that way.
 \cs_new_protected:Npn \NTOptNewCmd #1#2
   {
     \keys_define:nn { novathesis } { #1 .code:n = {#2} }
+  }
+
+
+% \NTOptNewAlias{<old path>}{<new path>} -- a renamed option: the old name
+% keeps working by handing its value to the new one.
+\cs_new_protected:Npn \NTOptNewAlias #1#2
+  {
+    \keys_define:nn { novathesis }
+      { #1 .code:n = { \keys_set:nn { novathesis } { #2 = {##1} } } }
   }
 
 

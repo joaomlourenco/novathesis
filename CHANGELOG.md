@@ -14,6 +14,18 @@ This document summarizes the changes and improvements made to the **nova**thesis
 *   **Two chapter styles, `nova-bar` and `nova-rule`**, and the option `style/chapter/title` (`auto`, `smallcaps`, `serif` or `sans`) to choose the lettering of their titles ([#631](https://github.com/joaomlourenco/novathesis/issues/631)).
 *   **Colour options for the new design:** `style/chapter/color`, `style/section/color` and `style/accent/color` take any colour name; unset, the design keeps its own colours ([#640](https://github.com/joaomlourenco/novathesis/issues/640)).
 
+### Renamed options
+The former names still work, so no change to your document is needed ([#641](https://github.com/joaomlourenco/novathesis/issues/641)).
+
+| Former name | New name |
+|---|---|
+| `color/links` | `style/links/color` |
+| `color/glossaries/gls` | `glossaries/gls/color` |
+| `abstractorder` | `abstract/order` |
+| `tocintoc` | `print/tocintoc` |
+| `listof/skip` | `print/otherlists/skip` |
+| `debug/color/grid` | `debug/grid/color` |
+
 ### What was fixed
 *   **Final builds now pass PDF/A-2b validation** with LuaLaTeX and pdfLaTeX ([#618](https://github.com/joaomlourenco/novathesis/issues/618)), and with XeLaTeX when built with `make` or `latexmk` ([#627](https://github.com/joaomlourenco/novathesis/issues/627)).
 *   **Keywords were missing from the PDF/A metadata**, and garbled or duplicated in the PDF properties ([#625](https://github.com/joaomlourenco/novathesis/issues/625), [#626](https://github.com/joaomlourenco/novathesis/issues/626)).
