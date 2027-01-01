@@ -977,7 +977,11 @@
   \bgroup%
     \color{black!30}%
     \fontsize{75}{80}\selectfont%
-    \fontfamily{ptm}\selectfont%
+    \ifxeorlua{% ptm has no Unicode version: use the same design (Times) as OpenType
+      \fontspec{texgyretermes-regular.otf}[ItalicFont=texgyretermes-italic.otf]%
+    }{%
+      \fontfamily{ptm}\selectfont%
+    }%
     \textit{\glqq}%
   \egroup%
 }
