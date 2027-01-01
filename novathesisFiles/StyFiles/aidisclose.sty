@@ -30,7 +30,11 @@
 \ProcessKeyOptions[aidisclose]
 
 \ifcsname checkmark\endcsname\else
-  \RequirePackage{amssymb}   % for \checkmark
+  % unicode-math (e.g. through kpfonts) defines \checkmark at begin document,
+  % and amssymb cannot be loaded on top of it
+  \IfPackageLoadedTF{unicode-math}
+    {}
+    { \RequirePackage{amssymb} }  % for \checkmark
 \fi
 \RequirePackage{multicol}    % for multi-column layout
 \RequirePackage{relsize}     % for relative font sizing
@@ -388,7 +392,6 @@
 % =========================================================
 
 \dim_new:N \l__aid_fboxsep_dim
-\dim_new:N \l__aid_boxwd_dim
 \dim_new:N \l__aid_labelsep_dim
 \dim_set:Nn \l__aid_fboxsep_dim { 1.2pt }
 \dim_set:Nn \l__aid_labelsep_dim { 0.9em }
@@ -426,8 +429,6 @@
 \NewDocumentCommand \AIDcheckmarkSymbol { m }
   {
     \tl_gset:Nn \g__aid_checkmark_symbol_tl { #1 }
-    \hbox_set:Nn \l_tmpa_box { \fbox { #1 } }
-    \dim_set:Nn \l__aid_boxwd_dim { \box_wd:N \l_tmpa_box }
   }
 
 \cs_generate_variant:Nn \tl_replace_all:Nnn { Nxx }
@@ -514,7 +515,7 @@
   { \tl_gset:Nn \g__aid_section_cmd_tl { \section } }
 
 \AIDchecklistFontSize { \smaller }
-\AIDcheckmarkSymbol { \checkmark }
+\AIDcheckmarkSymbol { \ensuremath { \checkmark } }
 \AIDorder { preamble, tools, taxonomy, comments }
 \AIDusedColor { black }
 \AIDunusedColor { black!50 }
