@@ -29,6 +29,9 @@
 \ntsetup{print/frontpage=true}
 \openany
 
+% Interior design (MSc only for now)
+\ifmscdoc{\input{\DIRSCHOOLS/nova/fct/nova-fct-interior.clo}}{}%
+
 
 %%=======================================================================
 %% COLORS
