@@ -317,6 +317,14 @@
   \@ifpackageloaded{pdfx}{}{\hypersetup{pdfdisplaydoctitle=true}}%
   \RequirePackage{fix-hyperref}       % Patches hyperref immediately after loading
   \RequirePackage{bookmark}           % Extends hyperref bookmarks
+  % hyperxmp (loaded e.g. by doclicense) removes Author and Keywords from the
+  % PDF properties, keeping them in the XMP metadata only: keep both.  It may
+  % do so at once or at the end of the preamble, so cover both cases.
+  \AddToHook{package/hyperxmp/before}{\global\let\nt@PDF@FinishDoc\PDF@FinishDoc}%
+  \AddToHook{package/hyperxmp/after}{%
+    \hypersetup{keeppdfinfo}%
+    \global\let\PDF@FinishDoc\nt@PDF@FinishDoc
+  }%
 
   % ── glossaries-extra (must be loaded after hyperref) ──────────────
   \PassOptionsToPackage{
