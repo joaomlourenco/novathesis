@@ -1,0 +1,56 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% novathesisFiles/ChapStyles/nova-lettering.def
+%% NOVA thesis configuration file
+%%
+%% What the nova-bar and nova-rule chapter styles share.  The layout is
+%% the chapter style; the type is chosen with style/chapter/title:
+%%   auto       the layout's own (nova-bar: smallcaps, nova-rule: sans)
+%%   smallcaps  body font, small capitals
+%%   serif      body font, upper and lower case
+%%   sans       sans semibold, upper and lower case
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\typeout{NT FILE novathesisFiles/ChapStyles/nova-lettering.def}%
+
+% A theme may define these first; otherwise use these values
+\providecolor{ntaccent}{HTML}{2E6CC3}
+\providecolor{ntnavy}{HTML}{17365E}
+\providecommand*{\ntheadfont}{\sffamily}
+\providecommand*{\ntchaptersansfont}{\ntheadfont\bfseries}
+\providecommand*{\ntchapnumappendixname}{}
+
+% The three faces.  To use your own, \renewcommand them in 5_packages.tex
+\providecommand*{\ntchapnumface}{\nt@chapface{num}}
+\providecommand*{\ntchaptitleface}{\nt@chapface{title}}
+\providecommand*{\ntchaplabelface}{\nt@chapface{label}}
+
+% Looked up when a title is set, so the option may be given at any point
+\def\nt@chapface#1{%
+  \csname nt@chapface@\option{/novathesis/style/chapter/title}@#1\endcsname}
+\def\nt@chapface@auto@num{\csname nt@chapface@\nt@chaplayout @num\endcsname}
+\def\nt@chapface@auto@title{\csname nt@chapface@\nt@chaplayout @title\endcsname}
+\def\nt@chapface@auto@label{\csname nt@chapface@\nt@chaplayout @label\endcsname}
+
+\def\nt@chapface@smallcaps@num{\normalfont}
+\def\nt@chapface@smallcaps@title{\normalfont\fontsize{27}{32}\selectfont\scshape}
+\def\nt@chapface@smallcaps@label{\normalfont\bfseries}
+
+\def\nt@chapface@serif@num{\normalfont}
+\def\nt@chapface@serif@title{\normalfont\fontsize{25}{30}\selectfont}
+\def\nt@chapface@serif@label{\normalfont\bfseries}
+
+\def\nt@chapface@sans@num{\ntheadfont}
+\def\nt@chapface@sans@title{\ntchaptersansfont\fontsize{24}{29}\selectfont}
+\def\nt@chapface@sans@label{\ntheadfont\bfseries}
+
+% Capitals with a little letter spacing, where the font allows it (only
+% fonts loaded through fontspec do)
+\ExplSyntaxOn
+\providecommand*{\ntspacedcaps}[1]{
+  \group_begin:
+    \cs_if_exist:NT \fontspec_if_fontspec_font:TF
+      { \fontspec_if_fontspec_font:TF { \addfontfeatures{LetterSpace=8.0} } { } }
+    \MakeUppercase{#1}
+  \group_end:
+}
+\ExplSyntaxOff

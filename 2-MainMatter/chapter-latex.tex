@@ -371,17 +371,17 @@ The \texttt{ShadedTabular} environment (defined in \texttt{0-Config/5\_packages.
 For long tables, use \texttt{xltabular} as illustrated in \autoref{tab:hla:results}.
 
 \bgroup
+\renewcommand{\arraystretch}{1.3}% as in ShadedTabular
 \rowcolors{1}{}{GhostWhite}
 \begin{xltabular}{\textwidth}{Xccccc}
   \caption{A multi-page table using \texttt{xltabular} with row colors.}
   \label{tab:hla:results}\\
   % \toprule
   \rowcolor{Gainsboro}%
-  \thead[l]{Test}                 & \thead[l]{Anomalies}  
-                                          & \thead[l]{Warnings}  
-                                                  & \thead[l]{Correct}   
-                                                          & \thead[l]{Categories}            
-                                                                                  & \thead[l]{Missed} \\
+  % plain bold cells: \thead builds a table inside the cell, which \rowcolors
+  % then stripes too (a solid block instead of the first heading)
+  \textbf{Test} & \textbf{Anomalies} & \textbf{Warnings} & \textbf{Correct}
+    & \textbf{Categories} & \textbf{Missed} \\
   % \midrule
 Connection~\cite{Beckman08}       & 2     & 2     & 1     & \emph{C}              & 1 \\
 Coordinates'03~\cite{Artho03}     & 1     & 4     & 1     & \emph{2B, 1C}         & 0 \\

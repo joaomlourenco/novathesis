@@ -1,0 +1,45 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% novathesisFiles/ChapStyles/nova-bar.sty
+%% NOVA thesis configuration file
+%%
+%% An evolution of the "bar" style used by NOVA FCT: the number at the
+%% right, beside a vertical bar, with the title below (small capitals
+%% unless style/chapter/title says otherwise).
+%% As there, "Appendix" or "Annex" is set to the left of the bar.
+%% See also nova-rule.sty, the left-aligned alternative.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\typeout{NT FILE novathesisFiles/ChapStyles/nova-bar.sty}%
+
+% Colours, fonts and the choice of lettering
+\input{\DIRCHAPSTYLES/nova-lettering.def}
+
+\makechapterstyle{nova-bar}{%
+  \def\nt@chaplayout{smallcaps}%
+  \setlength{\beforechapskip}{20mm}%
+  \setlength{\midchapskip}{14pt}%
+  \setlength{\afterchapskip}{40pt}%
+  \renewcommand*{\chapterheadstart}{\vspace*{\beforechapskip}}%
+  \renewcommand*{\printchaptername}{}%
+  \renewcommand*{\chapternamenum}{}%
+  \renewcommand*{\chapnumfont}{%
+    \ntchapnumface\fontsize{44}{44}\selectfont\color{ntnavy}}%
+  \renewcommand*{\printchapternum}{%
+    {\raggedleft\leavevmode
+      \ifx\ntchapnumappendixname\@empty\else
+        {\ntchaplabelface\normalsize\color{ntaccent}%
+         \ntspacedcaps{\ntchapnumappendixname}\enspace}%
+      \fi
+      {\color{ntaccent}\vrule width 2.5pt height 40pt depth 11pt}%
+      \hskip 14pt
+      {\chapnumfont\thechapter}\hskip 2pt\par}}%
+  \renewcommand*{\afterchapternum}{\par\nobreak\vskip\midchapskip}%
+  \renewcommand*{\printchapternonum}{}%
+  \renewcommand*{\chaptitlefont}{%
+    \ntchaptitleface\color{ntnavy}}%
+  \renewcommand*{\printchaptertitle}[1]{%
+    {\SingleSpacing\chaptitlefont\raggedleft\hyphenpenalty=10000 ##1\par}}%
+  \renewcommand*{\afterchaptertitle}{\par\nobreak\vskip\afterchapskip}%
+}
+
+\chapterstyle{nova-bar}
