@@ -7,7 +7,7 @@ This document summarizes the changes and improvements made to the **nova**thesis
 ## v8.8.0 — Peacock: New Plumage (2027-01-01)
 
 ### What changes in your document
-*   **NOVA FCT MSc theses have a new interior design** ([#628](https://github.com/joaomlourenco/novathesis/issues/628)): headings, running heads, captions, tables, call-out boxes, code listings and algorithms now use a palette taken from the MSc cover blue. Covers and all other schools and degrees are unchanged.
+*   **NOVA FCT MSc and PhD theses have a new interior design** ([#628](https://github.com/joaomlourenco/novathesis/issues/628), [#642](https://github.com/joaomlourenco/novathesis/issues/642)): headings, running heads, captions, tables, call-out boxes, code listings and algorithms now use a palette taken from the cover, blue for MSc and green for PhD. Covers and all other schools and degrees are unchanged.
     *   There is no option to keep the previous design, and colours set for `highlightbox` and `warningbox` are overridden ([#639](https://github.com/joaomlourenco/novathesis/issues/639)). The default chapter style `bar` is replaced by `nova-bar`, its successor.
 
 ### What is new

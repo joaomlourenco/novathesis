@@ -3,15 +3,15 @@
 %% NOVA thesis configuration file
 %%
 %% Design of the interior pages (not the covers), on a palette taken from
-%% the blue of the MSc cover.  Loaded for MSc documents only.  The colours
-%% can be changed with style/chapter/color, style/section/color and
-%% style/accent/color.
+%% the cover: blue for MSc, green for PhD.  Loaded for those documents
+%% only.  The colours can be changed with style/chapter/color,
+%% style/section/color and style/accent/color.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \typeout{NT FILE schools/nova/fct/nova-fct-interior.clo}%
 
 %----------------------------------------------------------------------
-% Palette
+% Palette: the MSc values, replaced below for PhD
 \definecolor{ntaccent}{HTML}{2E6CC3}     % the MSc cover blue
 \definecolor{ntnavy}{HTML}{17365E}       % headings, table heads, links
 \definecolor{ntmuted}{HTML}{5E6B7E}      % running heads
@@ -21,6 +21,16 @@
 \definecolor{ntcode}{HTML}{F5F6F8}       % code background
 \definecolor{ntamber}{HTML}{B7791F}      % warnings
 \definecolor{ntambertint}{HTML}{FBF5EA}
+
+\ifphddoc{%
+  \definecolor{ntaccent}{HTML}{3A7E3C}%      the PhD cover green (darker dots)
+  \definecolor{ntnavy}{HTML}{1D4220}%        the dark tone, here a deep green
+  \definecolor{ntmuted}{HTML}{5F7061}%
+  \definecolor{ntrule}{HTML}{BEDAC0}%
+  \definecolor{ntstripe}{HTML}{F2F8F2}%
+  \definecolor{nttint}{HTML}{ECF5EC}%
+  \definecolor{ntcode}{HTML}{F5F7F5}%
+}{}%
 
 %----------------------------------------------------------------------
 % Headings in a sans face; the body font and the covers are not touched
@@ -90,8 +100,8 @@
     \colorlet{ntsection}{\option{/novathesis/style/section/color}}%
     \colorlet{ntsectionnum}{ntsection}}%
   %--------------------------------------------------------------------
-  % Links: recolour the default only, a color/links choice still wins
-  \definecolor{DarkBlue}{HTML}{17365E}%
+  % Links: recolour the default only, a style/links/color choice still wins
+  \colorlet{DarkBlue}{ntnavy}%
   %--------------------------------------------------------------------
   % Sections
   \setsecheadstyle{\ntheadfont\Large\bfseries\color{ntsection}\raggedright}%
