@@ -305,6 +305,10 @@
       % The info dict Keywords are written by nt-render-matter; without this a
       % single keyword would make pdfx write them too, repeating the key
       \ifxetex\else\global\let\pdfx@pdfKeywords\@empty\fi
+      % The optional CIDSet list of embedded fonts is written incomplete for some
+      % fonts, which PDF/A does not allow: leave it out
+      \ifluatex\pdfvariable omitcidset=1\relax\fi
+      \ifdefined\pdfomitcidset\pdfomitcidset=1\relax\fi
     }{}%
   }{}%
   % ── hyperref ──────────────────────────────────────────────────────
@@ -375,4 +379,8 @@
   % the thesis supplies the cite keys via StyFiles/fix-bib.bib; letting the
   % package auto-write its own aidisclose.bib would duplicate those keys.
   \RequirePackage[autobib=false,nocite=false]{aidisclose}  % AI disclosure watermark / statement
+  % The default \checkmark comes from txsym, whose glyph width disagrees with its
+  % font metrics (not allowed in PDF/A).  7-aidisclose.tex may still change it.
+  \RequirePackage{pifont}%
+  \AIDcheckmarkSymbol{\ding{51}}%
 }
