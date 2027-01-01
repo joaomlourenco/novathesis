@@ -19,14 +19,14 @@
 %% FONT SELECTION
 %%=======================================================================
 
-\IfFontExistsTF{TeX Gyre Pagella}{
+\IfFontExistsTF{texgyrepagella-regular.otf}{
   \setmainfont{TeX Gyre Pagella}[
     Scale=1.0,
     Ligatures={Common,Discretionary,TeX}
   ]
   \renewcommand*{\FontPrettyName}{TeX Gyre Pagella (Palatino)}
-  \IfFontExistsTF{TeX Gyre Pagella Math}{
-    \setmathfont{TeX Gyre Pagella Math}
+  \IfFontExistsTF{texgyrepagella-math.otf}{
+    \setmathfont{texgyrepagella-math.otf}% by file name, for XeTeX
     \renewcommand*{\FontPrettyNameMath}{TeX Gyre Pagella Math}
   }{}
 

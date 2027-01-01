@@ -1,0 +1,61 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% novathesisFiles/FontStyles/xetex-texlive-fonts.def
+%% NOVA thesis configuration file
+%%
+%% XeTeX looks family names up among the system fonts only, so it does not
+%% find the fonts that come with TeX Live.  Map the names the font styles
+%% use to their files.  (LuaTeX needs none of this.)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\typeout{NT FILE FontStyles/xetex-texlive-fonts.def}%
+
+\defaultfontfeatures[TeX Gyre Bonum]{
+  Extension = .otf,
+  UprightFont = texgyrebonum-regular, ItalicFont = texgyrebonum-italic,
+  BoldFont = texgyrebonum-bold, BoldItalicFont = texgyrebonum-bolditalic,
+}
+\defaultfontfeatures[TeX Gyre Cursor]{
+  Extension = .otf,
+  UprightFont = texgyrecursor-regular, ItalicFont = texgyrecursor-italic,
+  BoldFont = texgyrecursor-bold, BoldItalicFont = texgyrecursor-bolditalic,
+}
+\defaultfontfeatures[TeX Gyre Heros]{
+  Extension = .otf,
+  UprightFont = texgyreheros-regular, ItalicFont = texgyreheros-italic,
+  BoldFont = texgyreheros-bold, BoldItalicFont = texgyreheros-bolditalic,
+}
+\defaultfontfeatures[TeX Gyre Pagella]{
+  Extension = .otf,
+  UprightFont = texgyrepagella-regular, ItalicFont = texgyrepagella-italic,
+  BoldFont = texgyrepagella-bold, BoldItalicFont = texgyrepagella-bolditalic,
+}
+\defaultfontfeatures[TeX Gyre Termes]{
+  Extension = .otf,
+  UprightFont = texgyretermes-regular, ItalicFont = texgyretermes-italic,
+  BoldFont = texgyretermes-bold, BoldItalicFont = texgyretermes-bolditalic,
+}
+\defaultfontfeatures[EB Garamond]{
+  Extension = .otf,
+  UprightFont = EBGaramond-Regular, ItalicFont = EBGaramond-Italic,
+  BoldFont = EBGaramond-Bold, BoldItalicFont = EBGaramond-BoldItalic,
+}
+\defaultfontfeatures[JetBrains Mono]{
+  Extension = .otf,
+  UprightFont = JetBrainsMono-Regular, ItalicFont = JetBrainsMono-Italic,
+  BoldFont = JetBrainsMono-Bold, BoldItalicFont = JetBrainsMono-BoldItalic,
+}
+\defaultfontfeatures[Latin Modern Roman]{
+  Extension = .otf,
+  UprightFont = lmroman10-regular, ItalicFont = lmroman10-italic,
+  BoldFont = lmroman10-bold, BoldItalicFont = lmroman10-bolditalic,
+}
+\defaultfontfeatures[Latin Modern Sans]{
+  Extension = .otf,
+  UprightFont = lmsans10-regular, ItalicFont = lmsans10-oblique,
+  BoldFont = lmsans10-bold, BoldItalicFont = lmsans10-boldoblique,
+}
+\defaultfontfeatures[Latin Modern Mono]{
+  Extension = .otf,
+  UprightFont = lmmono10-regular, ItalicFont = lmmono10-italic,
+  BoldFont = lmmonolt10-bold, BoldItalicFont = lmmonolt10-boldoblique,
+}

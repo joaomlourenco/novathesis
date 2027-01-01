@@ -1313,6 +1313,11 @@
           {\ClassError{novathesis}{Invalid Chapter Style: \option{/novathesis/style/chapter}}{}}%
 }
 
+% XeTeX needs the file names of the fonts that come with TeX Live
+\ifdefined\XeTeXversion
+  \AddToHook{package/fontspec/after}{\input{\DIRFONTSTYLES/xetex-texlive-fonts.def}}%
+\fi
+
 \IfFileExistsCase
   {
     {\DIRFONTSTYLES/\option{/novathesis/style/font}.sty}
