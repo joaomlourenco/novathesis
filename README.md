@@ -2,8 +2,8 @@
 -----------------------------------------------------------------------------
 novathesis — README.md
 
-Version 8.7.0 (2026-12-30)
-Copyright (C) 2004-26 by João M. Lourenço <joao.lourenco@fct.unl.pt>
+Version 8.8.0 (2027-01-01)
+Copyright (C) 2004-27 by João M. Lourenço <joao.lourenco@fct.unl.pt>
 -----------------------------------------------------------------------------
 -->
 
