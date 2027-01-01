@@ -23,11 +23,11 @@
   \renewcommand*{\printchaptername}{}%
   \renewcommand*{\chapternamenum}{}%
   \renewcommand*{\chapnumfont}{%
-    \ntchapnumface\fontsize{44}{44}\selectfont\color{ntnavy}}%
+    \ntchapnumface\fontsize{44}{44}\selectfont\nt@chapink{ntnavy}}%
   \renewcommand*{\printchapternum}{%
     {\raggedleft\leavevmode
       \ifx\ntchapnumappendixname\@empty\else
-        {\ntchaplabelface\normalsize\color{ntaccent}%
+        {\ntchaplabelface\normalsize\nt@chapink{ntaccent}%
          \ntspacedcaps{\ntchapnumappendixname}\enspace}%
       \fi
       {\color{ntaccent}\vrule width 2.5pt height 40pt depth 11pt}%
@@ -36,7 +36,7 @@
   \renewcommand*{\afterchapternum}{\par\nobreak\vskip\midchapskip}%
   \renewcommand*{\printchapternonum}{}%
   \renewcommand*{\chaptitlefont}{%
-    \ntchaptitleface\color{ntnavy}}%
+    \ntchaptitleface\nt@chapink{ntnavy}}%
   \renewcommand*{\printchaptertitle}[1]{%
     {\SingleSpacing\chaptitlefont\raggedleft\hyphenpenalty=10000 ##1\par}}%
   \renewcommand*{\afterchaptertitle}{\par\nobreak\vskip\afterchapskip}%

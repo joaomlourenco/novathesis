@@ -12,6 +12,7 @@ This document summarizes the changes and improvements made to the **nova**thesis
 
 ### What is new
 *   **Two chapter styles, `nova-bar` and `nova-rule`**, and the option `style/chapter/title` (`auto`, `smallcaps`, `serif` or `sans`) to choose the lettering of their titles ([#631](https://github.com/joaomlourenco/novathesis/issues/631)).
+*   **Colour options for the new design:** `style/chapter/color`, `style/section/color` and `style/accent/color` take any colour name; unset, the design keeps its own colours ([#640](https://github.com/joaomlourenco/novathesis/issues/640)).
 
 ### What was fixed
 *   **Final builds now pass PDF/A-2b validation** with LuaLaTeX and pdfLaTeX ([#618](https://github.com/joaomlourenco/novathesis/issues/618)), and with XeLaTeX when built with `make` or `latexmk` ([#627](https://github.com/joaomlourenco/novathesis/issues/627)).

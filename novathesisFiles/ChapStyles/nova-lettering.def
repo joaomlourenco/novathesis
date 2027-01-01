@@ -43,6 +43,16 @@
 \def\nt@chapface@sans@title{\ntchaptersansfont\fontsize{24}{29}\selectfont}
 \def\nt@chapface@sans@label{\ntheadfont\bfseries}
 
+% Colours from style/chapter/color (number, title and label: unset, each
+% keeps the shade passed here) and style/accent/color (bar and rule)
+\def\nt@chapink#1{%
+  \ifoptionvoid{/novathesis/style/chapter/color}%
+    {\color{#1}}%
+    {\color{\option{/novathesis/style/chapter/color}}}}
+\AtBeginDocument{%
+  \ifoptionvoid{/novathesis/style/accent/color}{}%
+    {\colorlet{ntaccent}{\option{/novathesis/style/accent/color}}}}
+
 % Capitals with a little letter spacing, where the font allows it (only
 % fonts loaded through fontspec do)
 \ExplSyntaxOn

@@ -320,6 +320,22 @@ commented-out lines show available values as documentation:
 \ntsetup{style/chapter=fmv}          % ULISBOA-FMV
 \end{latexcode}
 
+  \item[\texttt{style/chapter/color}, \texttt{style/section/color},
+    \texttt{style/accent/color}] Colors of the NOVA FCT MSc design, which
+    uses the chapter styles \texttt{nova-bar} (default) and
+    \texttt{nova-rule}.  They colour, respectively, the chapter number, title
+    and label; the section headings, table headers and page numbers; and the
+    bars, rules, caption labels and bullets.  Any color name from the
+    \texttt{xcolor} package works; unset, the design keeps its own colors.
+    The lettering of the chapter titles is set with
+    \texttt{style/chapter/title} (\texttt{auto}, \texttt{smallcaps},
+    \texttt{serif} or \texttt{sans}).
+\begin{latexcode}
+\ntsetup{style/chapter/color=black}
+\ntsetup{style/section/color=black}
+\ntsetup{style/accent/color=black}
+\end{latexcode}
+
   \item[\texttt{color/links}] Color of hyperlinks in \texttt{screen} media.
     Default: a dark blue.  Any color name from the
     \texttt{xcolor} package works.

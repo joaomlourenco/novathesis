@@ -19,7 +19,7 @@
   \setlength{\midchapskip}{10pt}%
   \setlength{\afterchapskip}{30pt}%
   \renewcommand*{\chapterheadstart}{\vspace*{8mm}}%
-  \renewcommand*{\chapnamefont}{\ntchaplabelface\normalsize\color{ntaccent}}%
+  \renewcommand*{\chapnamefont}{\ntchaplabelface\normalsize\nt@chapink{ntaccent}}%
   \renewcommand*{\chapnumfont}{\chapnamefont}%
   \renewcommand*{\printchaptername}{%
     {\chapnamefont\ntspacedcaps{\@chapapp}}}%
@@ -28,7 +28,7 @@
   \renewcommand*{\afterchapternum}{\par\nobreak\vskip\midchapskip}%
   \renewcommand*{\printchapternonum}{}%
   \renewcommand*{\chaptitlefont}{%
-    \ntchaptitleface\color{ntnavy}}%
+    \ntchaptitleface\nt@chapink{ntnavy}}%
   \renewcommand*{\printchaptertitle}[1]{%
     {\SingleSpacing\chaptitlefont\raggedright\hyphenpenalty=10000 ##1\strut\par}}% the strut: same gap with or without descenders
   \renewcommand*{\afterchaptertitle}{%

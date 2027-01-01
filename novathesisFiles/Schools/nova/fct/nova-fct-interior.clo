@@ -3,7 +3,9 @@
 %% NOVA thesis configuration file
 %%
 %% Design of the interior pages (not the covers), on a palette taken from
-%% the blue of the MSc cover.  Loaded for MSc documents only.
+%% the blue of the MSc cover.  Loaded for MSc documents only.  The colours
+%% can be changed with style/chapter/color, style/section/color and
+%% style/accent/color.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \typeout{NT FILE schools/nova/fct/nova-fct-interior.clo}%
@@ -65,8 +67,8 @@
   % the frame sits half a rule outside, so the body keeps its full width
   \noindent\hbox to\hsize{\hss
   \begin{tcolorbox}[enhanced, nobeforeafter, width=\dimexpr\hsize+1pt\relax, boxsep=0pt,
-      boxrule=0.5pt, arc=0pt, outer arc=0pt, colframe=ntnavy, colback=white,
-      colbacktitle=ntnavy, left=0pt, right=0pt, top=3pt, bottom=3pt,
+      boxrule=0.5pt, arc=0pt, outer arc=0pt, colframe=ntsection, colback=white,
+      colbacktitle=ntsection, left=0pt, right=0pt, top=3pt, bottom=3pt,
       lefttitle=7pt, righttitle=7pt, toptitle=3.5pt, bottomtitle=3.5pt,
       nt algo title]%
     \box\algocf@algoframe
@@ -78,15 +80,25 @@
 % (A macro, so that ##1 means #1 when it runs.)
 \newcommand*{\nt@interior@apply}{%
   %--------------------------------------------------------------------
+  % Colours: style/accent/color and style/section/color, if set
+  \ifoptionvoid{/novathesis/style/accent/color}{}{%
+    \colorlet{ntaccent}{\option{/novathesis/style/accent/color}}%
+    \colorlet{ntrule}{ntaccent!35}}%
+  \colorlet{ntsection}{ntnavy}%
+  \colorlet{ntsectionnum}{ntaccent}%
+  \ifoptionvoid{/novathesis/style/section/color}{}{%
+    \colorlet{ntsection}{\option{/novathesis/style/section/color}}%
+    \colorlet{ntsectionnum}{ntsection}}%
+  %--------------------------------------------------------------------
   % Links: recolour the default only, a color/links choice still wins
   \definecolor{DarkBlue}{HTML}{17365E}%
   %--------------------------------------------------------------------
   % Sections
-  \setsecheadstyle{\ntheadfont\Large\bfseries\color{ntnavy}\raggedright}%
-  \setsubsecheadstyle{\ntheadfont\large\bfseries\color{ntnavy}\raggedright}%
-  \setsubsubsecheadstyle{\ntheadfont\normalsize\bfseries\color{ntnavy}\raggedright}%
-  \setparaheadstyle{\ntheadfont\normalsize\bfseries\color{ntnavy}}%
-  \setsecnumformat{{\color{ntaccent}\csname the##1\endcsname}\quad}%
+  \setsecheadstyle{\ntheadfont\Large\bfseries\color{ntsection}\raggedright}%
+  \setsubsecheadstyle{\ntheadfont\large\bfseries\color{ntsection}\raggedright}%
+  \setsubsubsecheadstyle{\ntheadfont\normalsize\bfseries\color{ntsection}\raggedright}%
+  \setparaheadstyle{\ntheadfont\normalsize\bfseries\color{ntsection}}%
+  \setsecnumformat{{\color{ntsectionnum}\csname the##1\endcsname}\quad}%
   %--------------------------------------------------------------------
   % Table of contents
   \renewcommand*{\cftpartfont}{\ntheadfont\bfseries\large}%
@@ -96,7 +108,7 @@
   % Running heads and page numbers
   \nouppercaseheads
   \def\ntrunning{\ntheadfont\footnotesize\color{ntmuted}}%
-  \def\ntfolio{\ntheadfont\small\color{ntnavy}\thepage}%
+  \def\ntfolio{\ntheadfont\small\color{ntsection}\thepage}%
   \makeevenhead{novathesis@mainmatter}{\ntrunning\leftmark}{}{}%
   \makeoddhead{novathesis@mainmatter}{}{}{\ntrunning\rightorleftmark}%
   \makeheadrule{novathesis@mainmatter}{\textwidth}{0.6pt}%
@@ -127,11 +139,11 @@
   }{}%
   %--------------------------------------------------------------------
   % Tables: navy header row, light stripes
-  \colorlet{headgray}{ntnavy}%
+  \colorlet{headgray}{ntsection}%
   \colorlet{rowgray}{ntstripe}%
   \colorlet{GhostWhite}{ntstripe}%
   \colorlet{Gainsboro}{headgray}%
-  \arrayrulecolor{ntnavy}%
+  \arrayrulecolor{ntsection}%
   \nt@headrowink
   \ifcsdef{ShadedTabular}{%
     % booktabs leaves white gaps around a coloured header: close them
@@ -169,7 +181,7 @@
   % AI disclosure checklist
   \ifcsdef{AIDcheckmarkColor}{%
     \AIDcheckmarkColor{ntaccent}%
-    \AIDboxUsedColor{ntnavy}%
+    \AIDboxUsedColor{ntsection}%
   }{}%
 }
 \AtBeginDocument{\nt@interior@apply}
