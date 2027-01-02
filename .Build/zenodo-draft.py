@@ -63,15 +63,31 @@ def main(version, date, pdf):
         call("PUT", f"{draft['links']['bucket']}/{name}", handle.read(),
              "application/octet-stream")
 
-    # Send all of the metadata back, changing only what a release changes
-    metadata = draft["metadata"]
+    # The metadata goes through Zenodo's InvenioRDM API, because the deposit API
+    # refuses the record's "created" and "updated" dates when they are sent back.
+    # Send everything back, changing only what a release changes
+    record_url = f"{API}/records/{draft['id']}/draft"
+    record = call("GET", record_url)
+    metadata = record["metadata"]
     metadata["version"] = version
     metadata["publication_date"] = date
     for entry in metadata.get("dates", []):
-        if entry.get("type", "").lower() == "updated":
-            entry.update(start=date, end=date, description=f"Version {version}")
-    call("PUT", draft_url, json.dumps({"metadata": metadata}).encode())
+        if entry.get("type", {}).get("id") == "updated":
+            entry.update(date=date, description=f"Version {version}")
+    keys = ("access", "files", "metadata", "custom_fields", "pids")
+    body = {key: record[key] for key in keys if key in record}
+    saved = call("PUT", record_url, json.dumps(body).encode())
+    if saved.get("errors"):
+        sys.exit(f"Draft saved with errors: {json.dumps(saved['errors'])}")
 
+    # For the log: what the draft now says
+    print("title:", saved["metadata"].get("title"))
+    print("version:", saved["metadata"].get("version"),
+          "| publication date:", saved["metadata"].get("publication_date"))
+    for entry in saved["metadata"].get("dates", []):
+        print("date:", entry.get("type", {}).get("id"), entry.get("date"),
+              entry.get("description", ""))
+    print("files:", [f.get("filename") for f in call("GET", draft_url).get("files", [])])
     print(f"Draft of {version} ready for review: https://zenodo.org/uploads/{draft['id']}")
 
 
