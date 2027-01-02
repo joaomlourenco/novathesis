@@ -74,18 +74,25 @@ def main(version, date, pdf):
 
     # The metadata goes through Zenodo's InvenioRDM API, because the deposit API
     # refuses the record's "created" and "updated" dates when they are sent back.
-    # Send everything back, changing only what a release changes
+    # The metadata is taken from the published record (the concept id leads to
+    # the latest version), changing only what a release changes, so that a run
+    # can be repeated on a draft whatever state it was left in
     record_url = f"{API}/records/{draft['id']}/draft"
     native = "application/vnd.inveniordm.v1+json"  # else Zenodo's older format
     record = call("GET", record_url, accept=native)
-    metadata = record["metadata"]
+    metadata = call("GET", f"{API}/records/{CONCEPT}", accept=native)["metadata"]
+    # A licence is read as id and text, but only one of them is accepted back
+    if "rights" in metadata:
+        metadata["rights"] = [{"id": r["id"]} if "id" in r else r
+                              for r in metadata["rights"]]
     metadata["version"] = version
     metadata["publication_date"] = date
     for entry in metadata.get("dates", []):
         if entry.get("type", {}).get("id") == "updated":
             entry.update(date=date, description=f"Version {version}")
-    keys = ("access", "files", "metadata", "custom_fields", "pids")
+    keys = ("access", "files", "custom_fields", "pids")
     body = {key: record[key] for key in keys if key in record}
+    body["metadata"] = metadata
     saved = call("PUT", record_url, json.dumps(body).encode(), accept=native)
     if saved.get("errors"):
         sys.exit(f"Draft saved with errors: {json.dumps(saved['errors'])}")
@@ -97,6 +104,8 @@ def main(version, date, pdf):
     for entry in saved["metadata"].get("dates", []):
         print("date:", entry.get("type", {}).get("id"), entry.get("date"),
               entry.get("description", ""))
+    print("licence:", [r.get("id") for r in saved["metadata"].get("rights", [])],
+          "| authors:", len(saved["metadata"].get("creators", [])))
     print("files:", [f.get("filename") for f in call("GET", draft_url).get("files", [])])
     print(f"Draft of {version} ready for review: https://zenodo.org/uploads/{draft['id']}")
 
