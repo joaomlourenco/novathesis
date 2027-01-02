@@ -22,12 +22,13 @@
 \AddValidProcessor{nova/fct/di-adc}{pdf,lua,xe}
 \AddValidDegree{nova/fct/di-adc}{bsc}
 
-\def\@novafctcovercolor{red}
-\input{\DIRSCHOOLS/nova/fct/nova-fct-red-defaults.clo}
-
 % ADC is a BSc course; leave an author who already chose a BSc-class
 % doctype alone. Same guard as upl/isel.
+% Set before the defaults: they choose the cover images by doctype
 \ifbscdoc{}{\ntsetup{doctype=bsc}}
+
+\def\@novafctcovercolor{red}
+\input{\DIRSCHOOLS/nova/fct/nova-fct-red-defaults.clo}
 
 
 %%=======================================================================

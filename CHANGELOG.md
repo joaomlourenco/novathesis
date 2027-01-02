@@ -28,6 +28,7 @@ The former names still work, so no change to your document is needed ([#641](htt
 
 ### What was fixed
 *   **Final builds now pass PDF/A-2b validation** with LuaLaTeX and pdfLaTeX ([#618](https://github.com/joaomlourenco/novathesis/issues/618)), and with XeLaTeX when built with `make` or `latexmk` ([#627](https://github.com/joaomlourenco/novathesis/issues/627)).
+*   **DI-ADC reports no longer get a blank cover** when `doctype` is left at its default ([#646](https://github.com/joaomlourenco/novathesis/issues/646)).
 *   **Keywords were missing from the PDF/A metadata**, and garbled or duplicated in the PDF properties ([#625](https://github.com/joaomlourenco/novathesis/issues/625), [#626](https://github.com/joaomlourenco/novathesis/issues/626)).
 *   **The PDF Author was empty in UMinho documents** ([#619](https://github.com/joaomlourenco/novathesis/issues/619)).
 *   **Font styles that failed to build:** `libertine` ([#632](https://github.com/joaomlourenco/novathesis/issues/632)), `kpfonts` ([#633](https://github.com/joaomlourenco/novathesis/issues/633)), the three `palatino` styles ([#638](https://github.com/joaomlourenco/novathesis/issues/638)), and six styles under XeLaTeX ([#637](https://github.com/joaomlourenco/novathesis/issues/637)).
