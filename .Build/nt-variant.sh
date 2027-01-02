@@ -30,6 +30,9 @@
 #   -o outdir    where to put the renamed PDF (default: repo root; with -a a
 #                subfolder YYYY-MM-DD@hh-mm-ss is created at invocation time)
 #   -j jobs      parallel jobs for -a (default: 1)
+#   -q           with -a, the shorter set for tests between releases: each
+#                school once per engine, XeLaTeX included, taking turns at
+#                its languages (EN and PT) and degrees
 #   -n           dry run: print the latexmk commands only
 #   -v           verbose: show LaTeX output
 #
@@ -84,11 +87,11 @@ EXTRA="${NT_EXTRA:-}"
 OUTDIR="${NT_OUTDIR:-$ROOT}"
 DRYRUN="${NT_DRYRUN:-0}"
 VERBOSE="${NT_VERBOSE:-0}"
-JOBS=1 ALL=0 UNITFILE=""
+JOBS=1 ALL=0 UNITFILE="" QUICK=0
 
 usage() { sed -n '3,45p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 
-while getopts "t:l:e:s:x:o:j:U:navh" opt; do
+while getopts "t:l:e:s:x:o:j:U:naqvh" opt; do
   case $opt in
     t) DOCTYPE=$OPTARG ;;
     l) LANG_=$OPTARG ;;
@@ -100,6 +103,7 @@ while getopts "t:l:e:s:x:o:j:U:navh" opt; do
     U) UNITFILE=$OPTARG ;;       # internal: sequential worker for one unit file
     n) DRYRUN=1 ;;
     a) ALL=1 ;;
+    q) QUICK=1 ;;
     v) VERBOSE=1 ;;
     h) usage ;;
     *) usage 1 ;;
@@ -183,6 +187,37 @@ list_variants() {
   ' "$CONF" |
   sort -n -k1,1 -k2,2 -k3,3 -k4,4 -k5,5 |
   awk '{ print $1, $2, $6, $7, $8, $9 }'
+}
+
+# quick_variants -> the -q set, from list_variants on stdin, in the same format:
+# each school once per engine it has in schools.conf, plus XeLaTeX (every school
+# accepts it), taking turns at its languages (EN and PT, where it has both) and
+# degrees.
+quick_variants() {
+  awk '
+    {
+      g = $1; s = $3; d = $4; l = $5; e = $6
+      if (!(s in ND)) { S[++n] = s; ND[s] = 0; NL[s] = 0 }
+      if (!((s, d) in hasd)) { hasd[s, d] = 1; D[s, ND[s]++] = d }
+      if (!((s, l) in hasl)) { hasl[s, l] = 1; L[s, NL[s]++] = l; G[s, l] = g }
+      E[s, e] = 1
+    }
+    END {
+      split("lua xe pdf", eng, " ")
+      for (i = 1; i <= n; i++) {
+        s = S[i]
+        enpt = ((s, "en") in hasl) && ((s, "pt") in hasl)
+        k = 0
+        for (j = 1; j <= 3; j++) {
+          e = eng[j]
+          if (e != "xe" && !((s, e) in E)) continue
+          l = enpt ? (((i + k) % 2) ? "en" : "pt") : L[s, (i + k) % NL[s]]
+          d = D[s, (int(i / 2) + k) % ND[s]]
+          print G[s, l], j, s, d, l, e
+          k++
+        }
+      }
+    }'
 }
 
 #--- single variant build ------------------------------------------------------
@@ -403,6 +438,7 @@ if [ "$ALL" = 1 ]; then
   # units run in parallel (up to JOBS), their contents strictly in order.
   UNITS=$(mktemp -d)
   list_variants |
+  if [ "$QUICK" = 1 ]; then quick_variants; else cat; fi |
   awk -v pat="$FILTER" '
     BEGIN { n = split(pat, ps, ",") }
     {
