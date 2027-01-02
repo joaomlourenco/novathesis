@@ -1,10 +1,10 @@
-# novathesis Template Changelog (v1.0.0 - v8.8.1)
+# novathesis Template Changelog (v1.0.0 - v8.8.2)
 
-This document summarizes the changes and improvements made to the **nova**thesis template from version **1.0.0** to the current version **8.8.1**.
+This document summarizes the changes and improvements made to the **nova**thesis template from version **1.0.0** to the current version **8.8.2**.
 
 ---
 
-## Unreleased
+## v8.8.2 (2027-01-02)
 
 ### What changes in your document
 *   **Chapter titles in NOVA FCT MSc and PhD theses and DI-ADC reports are now set in serif**, upper and lower case, instead of small capitals. `\ntsetup{style/chapter/title=smallcaps}` gives the previous lettering.
