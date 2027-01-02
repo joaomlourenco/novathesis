@@ -1107,6 +1107,7 @@
       \IfStrEq{#1}{zhs}{\def\nt@abstitlefont{\nt@cjkfontSC}}{}%
       \IfStrEq{#1}{zht}{\def\nt@abstitlefont{\nt@cjkfontTC}}{}%
       \IfStrEq{#1}{uk}{\def\nt@abstitlefont{\ntcyrillicfont}}{}%
+      \IfStrEq{#1}{gr}{\def\nt@abstitlefont{\ntgreekfont}}{}%
     \fi
     \ifoptionequal{/novathesis/abstract/title}{before}{%
       \preto\chapterheadstart{%
@@ -1347,10 +1348,11 @@
   {\renewcommand*{\FontPrettyName}{\option{/novathesis/style/font}}}
   {}
 
-% Ukrainian: Libertinus takes over where the selected font lacks the
+% Ukrainian and Greek: Libertinus takes over where the selected font lacks the
 % letters, both for the text in that language (\babelfont) and for its abstract
 % title, which is also set in other languages' text (e.g. the table of contents)
 \providecommand*{\ntcyrillicfont}{}
+\providecommand*{\ntgreekfont}{}
 \iftutex
   \newcommand*{\nt@libertinusopts}{Extension=.otf, UprightFont=*-Regular,
     BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic}
@@ -1376,6 +1378,11 @@
     \nt@scriptfont{ukrainian}{rm}{0430}{LibertinusSerif}%
     \nt@scriptfont{ukrainian}{sf}{0430}{LibertinusSans}%
     \nt@scripttitlefont{\ntcyrillicfont}{0430}%
+  }{}
+  \IfSubStr{,\@LANG@LOADED,}{,gr,}{%
+    \nt@scriptfont{greek}{rm}{03AC}{LibertinusSerif}%
+    \nt@scriptfont{greek}{sf}{03AC}{LibertinusSans}%
+    \nt@scripttitlefont{\ntgreekfont}{03AC}%
   }{}
 \fi
 

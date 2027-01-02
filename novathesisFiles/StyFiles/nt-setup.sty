@@ -101,6 +101,9 @@
 \edef\@LANG@COPYRIGHT{\option{/novathesis/lang/copyright}}
 \edef\@LANG@MAIN{\option{/novathesis/lang/main}}
 \edef\@LANG@MAIN@LONG{\GetLangLong(\@LANG@MAIN)}
+% pdfLaTeX would print the Latin text of a Greek thesis (names, titles, ...) in
+% Greek letters. Greek abstracts in other theses are fine
+\IfStrEq{\@LANG@MAIN}{gr}{\NTRequireEngine{lang=gr}{lua,xe}}{}
 
 \@setabstractorder
 \IfMemVoidT{AbstractOrder}{en}{%
