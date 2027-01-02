@@ -27,15 +27,32 @@
 %% HELPERS
 %%=======================================================================
 
+% soul cannot letter-space a name wrapped by babel (e.g. "Chapter" is
+% \bbl@ensure@english{...}): unwrap and expand it first
+\providecommand{\@nt@elegant@so}[1]{%
+  \begingroup
+    \ifcsdef{bbl@ensure@\languagename}{%
+      \csletcs{bbl@ensure@\languagename}{@firstofone}}{}%
+    \protected@edef\@nt@elegant@word{\endgroup\noexpand\so{#1}}%
+  \@nt@elegant@word
+}
+
+% Scale the word #2 to the width #1. A word that comes out empty (the font
+% has no such letters) cannot be scaled, so it is left out
+\providecommand{\@nt@elegant@fit}[2]{%
+  \sbox\z@{#2}%
+  \ifdim\wd\z@>\z@ \resizebox{#1}{!}{\usebox\z@}\fi
+}
+
 \providecommand{\@nt@elegant@chapter@marker}[1][4cm]{%
   \sbox\@nt@elegant@chapter{%
     \resizebox{!}{#1}{\fboxsep=1pt%
       \colorbox{lightgray}{\color{white}\thechapter}%
     }}%
     \rotatebox{90}{%
-      \resizebox{%
+      \@nt@elegant@fit{%
         \heightof{\usebox{\@nt@elegant@chapter}}+\depthof{\usebox{\@nt@elegant@chapter}}}%
-      {!}{\scshape\so\@chapapp}}\quad%
+      {\scshape\@nt@elegant@so{\@chapapp}}}\quad%
     \raisebox{\depthof{\usebox{\@nt@elegant@chapter}}}{\usebox{\@nt@elegant@chapter}}%
 }
 
@@ -52,9 +69,9 @@
       \colorbox{lightgray}{\color{white}\thepart}%
     }}%
     \rotatebox{90}{%
-      \resizebox{%
+      \@nt@elegant@fit{%
         \heightof{\usebox{\@nt@elegant@part}}+\depthof{\usebox{\@nt@elegant@part}}}%
-      {!}{\scshape\so{\partname}}}\quad%
+      {\scshape\@nt@elegant@so{\partname}}}\quad%
     \raisebox{\depthof{\usebox{\@nt@elegant@part}}}{\usebox{\@nt@elegant@part}}%
 }
 

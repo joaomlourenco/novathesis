@@ -4,6 +4,13 @@ This document summarizes the changes and improvements made to the **nova**thesis
 
 ---
 
+## Unreleased
+
+### What was fixed
+*   **The `elegant` chapter style builds again:** `style/chapter=elegant` stopped with an error at the first chapter title ([#648](https://github.com/joaomlourenco/novathesis/issues/648)).
+
+---
+
 ## v8.8.1 (2027-01-02)
 
 ### What is new
