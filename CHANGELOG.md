@@ -12,6 +12,7 @@ This document summarizes the changes and improvements made to the **nova**thesis
 *   **Greek builds with LuaLaTeX and XeLaTeX** ([#652](https://github.com/joaomlourenco/novathesis/issues/652)). A thesis written in Greek now needs one of those two engines, and pdfLaTeX says so. Greek abstracts in other theses work with all three.
 *   **Ukrainian builds with pdfLaTeX, and no Cyrillic letters are lost** ([#653](https://github.com/joaomlourenco/novathesis/issues/653)).
 *   With Ukrainian or Greek, if the selected fonts lack those letters, Libertinus is used for them.
+*   **A university or school with no name in the document's language now gets its English name**, with a warning in the log, instead of stopping the build ([#654](https://github.com/joaomlourenco/novathesis/issues/654)).
 
 ---
 
