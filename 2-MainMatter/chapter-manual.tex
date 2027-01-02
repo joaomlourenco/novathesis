@@ -318,10 +318,13 @@ commented-out lines show available values as documentation:
 \ntsetup{style/chapter=compact}      % minimal vertical space
 \ntsetup{style/chapter=ist}          % ULISBOA-IST
 \ntsetup{style/chapter=fmv}          % ULISBOA-FMV
+\ntsetup{style/chapter=nova-bar}     % bar redrawn, number at the right
+\ntsetup{style/chapter=nova-rule}    % left-aligned, with a rule
 \end{latexcode}
+    In the NOVA FCT design (see below) \texttt{bar} gives \texttt{nova-bar}.
 
-  \item[\texttt{style/chapter/color}, \texttt{style/section/color},
-    \texttt{style/accent/color}] Colors of the NOVA FCT design (MSc blue,
+  \item[\texttt{style/chapter/color}] With \texttt{style/section/color} and
+    \texttt{style/accent/color}, the colors of the NOVA FCT design (MSc blue,
     PhD green, DI-ADC red), which
     uses the chapter styles \texttt{nova-bar} (default) and
     \texttt{nova-rule}.  They colour, respectively, the chapter number, title
@@ -338,7 +341,8 @@ commented-out lines show available values as documentation:
 \end{latexcode}
 
   \item[\texttt{style/links/color}] Color of hyperlinks in \texttt{screen} media.
-    Default: a dark blue.  Any color name from the
+    Default: a dark blue (in the NOVA FCT design, the dark tone of its
+    palette).  Any color name from the
     \texttt{xcolor} package works.
 \begin{latexcode}
 \ntsetup{style/links/color=SteelBlue}
@@ -357,6 +361,18 @@ commented-out lines show available values as documentation:
 \ntsetup{numbering/floats=sequential}  % 1, 2, 3 …
 \end{latexcode}
 \end{description}
+
+\paragraph{The NOVA FCT design.}
+\gls{msc} and \gls{phd} theses of \texttt{school=nova/fct}, and the internship
+reports of \texttt{school=nova/fct/di-adc}, have their own design of the inner
+pages, in a palette taken from the cover: blue for \gls{msc}, green for
+\gls{phd} and red for DI-ADC.  It styles the chapter openings, section
+headings, running heads, captions, tables, call-out boxes
+(\texttt{highlightbox} and \texttt{warningbox}), code listings and
+\texttt{algorithm2e} algorithms.  There is nothing to enable, and the other
+schools and degrees are not affected.  The design sets the colors of the
+call-out boxes itself, and there is no option to return to the previous design;
+the colors and chapter styles can be changed with the options above.
 
 %%-----------------------------------------------------------------------
 \subsection{Print Control Options}

@@ -31,7 +31,8 @@
 
 \ntauthorname(m){João M. Lourenço}{João M. Lourenço}
 
-\ntdate(submission){2026-08-16}
+% The manual is dated by the template version (nt-version.sty)
+\expanded{\noexpand\ntdate(submission){\novathesisdate}}
 
 
 %%=======================================================================
