@@ -1106,6 +1106,7 @@
     \iftutex
       \IfStrEq{#1}{zhs}{\def\nt@abstitlefont{\nt@cjkfontSC}}{}%
       \IfStrEq{#1}{zht}{\def\nt@abstitlefont{\nt@cjkfontTC}}{}%
+      \IfStrEq{#1}{uk}{\def\nt@abstitlefont{\ntcyrillicfont}}{}%
     \fi
     \ifoptionequal{/novathesis/abstract/title}{before}{%
       \preto\chapterheadstart{%
@@ -1345,6 +1346,38 @@
 \IfStrEq{\FontPrettyName}{}
   {\renewcommand*{\FontPrettyName}{\option{/novathesis/style/font}}}
   {}
+
+% Ukrainian: Libertinus takes over where the selected font lacks the
+% letters, both for the text in that language (\babelfont) and for its abstract
+% title, which is also set in other languages' text (e.g. the table of contents)
+\providecommand*{\ntcyrillicfont}{}
+\iftutex
+  \newcommand*{\nt@libertinusopts}{Extension=.otf, UprightFont=*-Regular,
+    BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic}
+  % #1: babel language   #2: rm or sf   #3: a letter of the script   #4: font
+  \newcommand*{\nt@scriptfont}[4]{%
+    \begingroup
+      \normalfont\csname #2family\endcsname
+      \iffontchar\font"#3\relax
+        \endgroup
+      \else
+        \endgroup
+        \expanded{\noexpand\babelfont[#1]{#2}[\nt@libertinusopts]{#4}}%
+      \fi
+  }
+  % #1: command   #2: a letter of the script
+  \newcommand*{\nt@scripttitlefont}[2]{%
+    \expandafter\newfontfamily\csname\string#1@fallback\endcsname
+      [\nt@libertinusopts]{LibertinusSerif}%
+    \protected\def#1{\iffontchar\font"#2 \else
+      \csname\string#1@fallback\endcsname\fi}%
+  }
+  \IfSubStr{,\@LANG@LOADED,}{,uk,}{%
+    \nt@scriptfont{ukrainian}{rm}{0430}{LibertinusSerif}%
+    \nt@scriptfont{ukrainian}{sf}{0430}{LibertinusSans}%
+    \nt@scripttitlefont{\ntcyrillicfont}{0430}%
+  }{}
+\fi
 
 
 % force page color to white in xelatex and lualatex
