@@ -31,30 +31,38 @@ def call(method, url, body=None, content_type="application/json"):
     return json.loads(data) if data else None
 
 
-def latest_published():
-    """The newest published version of the manual among the token's records."""
+def my_versions():
+    """The versions of the manual among the token's records, drafts included."""
     versions, page = [], 1
     while True:
-        batch = call("GET", f"{API}/deposit/depositions?size=100&page={page}")
-        versions += [d for d in batch
-                     if str(d.get("conceptrecid")) == CONCEPT and d.get("submitted")]
+        batch = call("GET", f"{API}/deposit/depositions?all_versions=true&size=100&page={page}")
+        versions += [d for d in batch if str(d.get("conceptrecid")) == CONCEPT]
         if len(batch) < 100:
-            break
+            return versions
         page += 1
+
+
+def open_draft(version):
+    """The unpublished new version: the one already there, or a fresh one."""
+    versions = my_versions()
     if not versions:
-        sys.exit(f"No published record with concept id {CONCEPT} for this token")
-    return max(versions, key=lambda d: int(d["id"]))
+        sys.exit(f"No record with concept id {CONCEPT} for this token")
+    published = [d for d in versions if d.get("submitted")]
+    if any(d["metadata"].get("version") == version for d in published):
+        sys.exit(f"Version {version} is already published on Zenodo")
+
+    drafts = [d for d in versions if not d.get("submitted")]
+    if drafts:
+        newest = max(int(d["id"]) for d in drafts)
+        return call("GET", f"{API}/deposit/depositions/{newest}")
+    newest = max(int(d["id"]) for d in published)
+    answer = call("POST", f"{API}/deposit/depositions/{newest}/actions/newversion")
+    return call("GET", answer["links"]["latest_draft"])
 
 
 def main(version, date, pdf):
-    latest = latest_published()
-    if latest["metadata"].get("version") == version:
-        sys.exit(f"Version {version} is already published on Zenodo")
-
-    # Returns the existing draft if there is one, so a run can be repeated
-    answer = call("POST", f"{API}/deposit/depositions/{latest['id']}/actions/newversion")
-    draft_url = answer["links"]["latest_draft"]
-    draft = call("GET", draft_url)
+    draft = open_draft(version)
+    draft_url = f"{API}/deposit/depositions/{draft['id']}"
 
     for old in draft.get("files", []):
         call("DELETE", f"{draft_url}/files/{old['id']}")
