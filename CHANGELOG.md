@@ -1,6 +1,14 @@
-# novathesis Template Changelog (v1.0.0 - v8.8.0)
+# novathesis Template Changelog (v1.0.0 - v8.8.1)
 
-This document summarizes the changes and improvements made to the **nova**thesis template from version **1.0.0** to the current version **8.8.0**.
+This document summarizes the changes and improvements made to the **nova**thesis template from version **1.0.0** to the current version **8.8.1**.
+
+---
+
+## v8.8.1 (2027-01-02)
+
+### What is new
+*   **The new NOVA FCT design can be turned off:** `\ntsetup{style/chapter=bar}` gives the previous design, with its chapter openings, headings, tables and box colours ([#639](https://github.com/joaomlourenco/novathesis/issues/639)).
+*   **Build matrix (maintainers):** `make matrix-quick` builds each school once per engine, for tests between releases. `make matrix-full` (or `make matrix`) builds every variant, now with XeLaTeX too ([#650](https://github.com/joaomlourenco/novathesis/issues/650)).
 
 ---
 

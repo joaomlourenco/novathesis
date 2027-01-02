@@ -4,7 +4,7 @@
 %%  novathesis — nt-core.sty
 %% ----------------------------------------------------------------------------
 %%
-%% Version 8.8.0 (2027-01-01)
+%% Version 8.8.1 (2027-01-02)
 %% Copyright (C) 2004-27 by João M. Lourenço <joao.lourenco@fct.unl.pt>
 %% Departamento de Informática (www.di.fct.unl.pt)
 %% Faculdade de Ciências e Tecnologia (www.fct.unl.pt)
@@ -930,7 +930,8 @@
   }
 \ntsetup{school=nova/fct}
 % STYLES
-\NTOptNewValue{style/chapter}{bar}
+% Empty means not chosen: a school may then set its own, else it is "bar"
+\NTOptNewValue{style/chapter}{}
 % Lettering of the nova-bar and nova-rule chapter styles (see ChapStyles/nova-lettering.def)
 \NTOptNewChoice{style/chapter/title}{auto, smallcaps, serif, sans}{auto}
 % Colours of the NOVA design; empty means the design's own colour

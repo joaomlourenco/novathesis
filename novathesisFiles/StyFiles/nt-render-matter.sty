@@ -4,7 +4,7 @@
 %%  novathesis — nt-render-matter.sty
 %% ----------------------------------------------------------------------------
 %%
-%% Version 8.8.0 (2027-01-01)
+%% Version 8.8.1 (2027-01-02)
 %% Copyright (C) 2004-27 by João M. Lourenço <joao.lourenco@fct.unl.pt>
 %% Departamento de Informática (www.di.fct.unl.pt)
 %% Faculdade de Ciências e Tecnologia (www.fct.unl.pt)
@@ -1305,6 +1305,7 @@
 % Text style
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\ifoptionvoid{/novathesis/style/chapter}{\ntsetup{style/chapter=bar}}{}
 % First try to load a local chapter-style definition
 \InputIfFileExists{\DIRCHAPSTYLES/\option{/novathesis/style/chapter}.sty}
   {}{% otherwise, try a standard 'memoir' style

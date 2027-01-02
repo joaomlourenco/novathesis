@@ -4,7 +4,7 @@
 %%  novathesis — 2-MainMatter/chapter-manual.tex
 %% ----------------------------------------------------------------------------
 %%
-%% Version 8.8.0 (2027-01-01)
+%% Version 8.8.1 (2027-01-02)
 %% Copyright (C) 2004-27 by João M. Lourenço <joao.lourenco@fct.unl.pt>
 %%
 %% User's manual chapter: complete guide to configuring and using the
@@ -309,9 +309,9 @@ commented-out lines show available values as documentation:
 \ntsetup{style/font/fallback=true}
 \end{latexcode}
 
-  \item[\texttt{style/chapter}] Chapter heading style.  Default: \texttt{bar}.
+  \item[\texttt{style/chapter}] Chapter heading style.  Default: \texttt{bar}, or the school's own style.
 \begin{latexcode}
-\ntsetup{style/chapter=bar}          % (default)
+\ntsetup{style/chapter=bar}          % (usual default)
 \ntsetup{style/chapter=bar-compact}  % less vertical space
 \ntsetup{style/chapter=elegant}      % classical
 \ntsetup{style/chapter=bluebox}
@@ -321,7 +321,8 @@ commented-out lines show available values as documentation:
 \ntsetup{style/chapter=nova-bar}     % bar redrawn, number at the right
 \ntsetup{style/chapter=nova-rule}    % left-aligned, with a rule
 \end{latexcode}
-    In the NOVA FCT design (see below) \texttt{bar} gives \texttt{nova-bar}.
+    In NOVA FCT documents with their own design (see below) the default is
+    \texttt{nova-bar}, and \texttt{bar} turns that design off.
 
   \item[\texttt{style/chapter/color}] With \texttt{style/section/color} and
     \texttt{style/accent/color}, the colors of the NOVA FCT design (MSc blue,
@@ -371,8 +372,11 @@ headings, running heads, captions, tables, call-out boxes
 (\texttt{highlightbox} and \texttt{warningbox}), code listings and
 \texttt{algorithm2e} algorithms.  There is nothing to enable, and the other
 schools and degrees are not affected.  The design sets the colors of the
-call-out boxes itself, and there is no option to return to the previous design;
-the colors and chapter styles can be changed with the options above.
+call-out boxes itself.  The colors and chapter styles can be changed with the
+options above, and choosing \texttt{bar} turns the whole design off:
+\begin{latexcode}
+\ntsetup{style/chapter=bar}   % the previous design
+\end{latexcode}
 
 %%-----------------------------------------------------------------------
 \subsection{Print Control Options}

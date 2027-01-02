@@ -4,7 +4,7 @@
 %%  novathesis — 3-BackMatter/app-build.tex
 %% ----------------------------------------------------------------------------
 %%
-%% Version 8.8.0 (2027-01-01)
+%% Version 8.8.1 (2027-01-02)
 %% Copyright (C) 2004-27 by João M. Lourenço <joao.lourenco@fct.unl.pt>
 %%
 %% Tutorial appendix: the novathesis build system (Makefile + latexmk +
@@ -240,12 +240,14 @@ variable name as the main \verb!Makefile!'s \verb!NT=!
 \emph{appends} to the override this target builds for you.
 
 %%-----------------------------------------------------------------------
-\subsection{Building the Full Matrix}
+\subsection{Building the Matrix}
 \label{sec:build_matrix}
 %%-----------------------------------------------------------------------
 
 \begin{bashcode}
-make matrix                  # all variants
+make matrix-full             # every variant, before a release
+make matrix-quick            # a shorter set, between releases
+make matrix                  # same as matrix-full
 make matrix JOBS=4           # up to 4 units in parallel
 make matrix FILTER=nova/fct  # restrict by prefix (university/school/sub-program)
 make matrix FILTER=uminho,upl  # comma-separated prefixes
@@ -258,8 +260,15 @@ extra \latexinline{\ntsetup} keys to \emph{every} variant in the matrix,
 rather than replacing \latexinline{\ntoverride} like the main
 \verb!Makefile!'s \verb!NT=! does.
 
-\verb!make matrix! builds every school/doctype/language/engine combination
-listed in \verb!.Build/schools.conf!.  The \verb!FILTER! variable restricts
+\verb!make matrix-full! (or \verb!make matrix!) builds every
+school/doctype/language/engine combination listed in
+\verb!.Build/schools.conf!, with all three engines where the school accepts
+them.  \verb!make matrix-quick! is for tests between releases: it builds each
+school once per engine, taking turns at English and Portuguese (or at the
+school's own languages, if it lacks one of them) and at the degrees.  It
+covers every school, engine, language and degree of each school, but not every
+combination of them, and takes the same variables as the full matrix.  The
+\verb!FILTER! variable restricts
 the matrix by prefix: a university (\texttt{nova}), a school
 (\texttt{nova/fct}, which includes sub-programs such as
 \texttt{nova/fct/cbbi}), or a comma-separated list of prefixes.  All
@@ -271,7 +280,7 @@ The file \verb!schools.conf! is organized in \emph{groups}, each starting
 with a header such as:
 
 \begin{verbatim}
-[order: school, doctype, lang; processor: pdf,lua]
+[order: school, doctype, lang; processor: pdf,lua,xe]
 nova/fct    [phd, msc]  [en, pt]
 ...
 \end{verbatim}
@@ -283,7 +292,7 @@ group's variants and the quantum the scheduler dispatches.  The semantics are:
   \item \textbf{Units build sequentially}, in the order set by the
         \texttt{order:} tuple (the last dimension varies fastest), so
         consecutive variants are as similar as possible.  A group with
-        \texttt{processor: pdf,lua} yields two units (one per engine).
+        \texttt{processor: pdf,lua,xe} yields three units (one per engine).
 
   \item \textbf{Warm reuse} (\texttt{WARM=1}, the default).  The variants of a
         unit share \emph{one} auxiliary directory, so each reuses the previous

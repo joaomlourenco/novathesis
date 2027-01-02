@@ -6,6 +6,7 @@
 %% the cover: blue for MSc, green for PhD, red for the DI-ADC report.
 %% Loaded for those documents only.  The colours can be changed with
 %% style/chapter/color, style/section/color and style/accent/color.
+%% style/chapter=bar, set by the author, turns the whole design off.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \typeout{NT FILE schools/nova/fct/nova-fct-interior.clo}%
@@ -63,9 +64,9 @@
   \providecommand*{\ntheadfont}{\sffamily}%
 }
 
-% Chapter openings: nova-bar (close to the official "bar") is the default;
-% keep a style the user chose, e.g. nova-rule
-\ifoptionequal{/novathesis/style/chapter}{bar}{\ntsetup{style/chapter=nova-bar}}{}
+% Chapter openings: nova-bar (close to the official "bar") unless the
+% author chose a style, e.g. nova-rule, or bar for the previous design
+\ifoptionvoid{/novathesis/style/chapter}{\ntsetup{style/chapter=nova-bar}}{}
 
 %----------------------------------------------------------------------
 % Algorithms: an algorithm2e frame style drawn with tcolorbox.  The caption
@@ -203,7 +204,9 @@
     \AIDboxUsedColor{ntsection}%
   }{}%
 }
-\AtBeginDocument{\nt@interior@apply}
+% Checked only now: bar may also come from 0-Config/9_nova_fct.tex
+\AtBeginDocument{%
+  \ifoptionequal{/novathesis/style/chapter}{bar}{}{\nt@interior@apply}}
 
 %----------------------------------------------------------------------
 % White, bold, sans text in every cell of a header row ("headgray"),
