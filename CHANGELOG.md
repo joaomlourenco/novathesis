@@ -8,6 +8,7 @@ This document summarizes the changes and improvements made to the **nova**thesis
 
 ### What was fixed
 *   **The `elegant` chapter style builds again:** `style/chapter=elegant` stopped with an error at the first chapter title ([#648](https://github.com/joaomlourenco/novathesis/issues/648)).
+*   **French builds with pdfLaTeX again** ([#651](https://github.com/joaomlourenco/novathesis/issues/651)). French, Italian and Catalan AI disclosure statements also print their apostrophes correctly (it was "dálgorithmes" for "d'algorithmes"). The AI disclosure statement now always uses the language files that come with the template, so its footnotes may differ from those of your TeX Live copy.
 
 ---
 

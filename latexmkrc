@@ -12,7 +12,10 @@ $aux_dir = $ENV{AUXDIR} // './AUXDIR';
 # Without this, kpathsea falls back to the \input@path recursive search which
 # resolves files with a path prefix, causing "requested X but provides Y"
 # warnings because the prefix mismatches the \ProvidesPackage declaration.
-$ENV{TEXINPUTS} = './novathesisFiles/StyFiles/:./novathesisFiles/Strings/:'
+# langdef/ is listed so that the bundled aidisclose language files are used,
+# not the older ones of a TeX Live installation.
+$ENV{TEXINPUTS} = './novathesisFiles/StyFiles/:./novathesisFiles/StyFiles/langdef/:'
+                . './novathesisFiles/Strings/:'
                 . ($ENV{TEXINPUTS} // '');
 
 # ── Git commit id, for bug reports ────────────────────────────────────────────
