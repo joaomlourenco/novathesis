@@ -930,7 +930,8 @@
   }
 \ntsetup{school=nova/fct}
 % STYLES
-\NTOptNewValue{style/chapter}{bar}
+% Empty means not chosen: a school may then set its own, else it is "bar"
+\NTOptNewValue{style/chapter}{}
 % Lettering of the nova-bar and nova-rule chapter styles (see ChapStyles/nova-lettering.def)
 \NTOptNewChoice{style/chapter/title}{auto, smallcaps, serif, sans}{auto}
 % Colours of the NOVA design; empty means the design's own colour

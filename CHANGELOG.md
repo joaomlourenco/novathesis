@@ -4,6 +4,13 @@ This document summarizes the changes and improvements made to the **nova**thesis
 
 ---
 
+## Unreleased
+
+### What is new
+*   **The new NOVA FCT design can be turned off:** `\ntsetup{style/chapter=bar}` gives the previous design, with its chapter openings, headings, tables and box colours ([#639](https://github.com/joaomlourenco/novathesis/issues/639)).
+
+---
+
 ## v8.8.0 — Lorikeet: True Colours (2027-01-01)
 
 ### What changes in your document

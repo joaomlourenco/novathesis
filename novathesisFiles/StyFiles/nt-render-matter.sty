@@ -1305,6 +1305,7 @@
 % Text style
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\ifoptionvoid{/novathesis/style/chapter}{\ntsetup{style/chapter=bar}}{}
 % First try to load a local chapter-style definition
 \InputIfFileExists{\DIRCHAPSTYLES/\option{/novathesis/style/chapter}.sty}
   {}{% otherwise, try a standard 'memoir' style
