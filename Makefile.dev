@@ -18,9 +18,8 @@
 #                        make school SCHOOL=nova/fct \
 #                             NT='print/sdgs/list={1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17}'
 #   make matrix-quick  as matrix-full, with the same variables, for tests between
-#                      releases: each school once per engine (XeLaTeX
-#                      included), taking turns at EN/PT and at the degrees
-#                      (88 builds instead of 188)
+#                      releases: each school once per engine, taking turns
+#                      at EN/PT and at the degrees (88 builds instead of 312)
 #                      Quote it: it contains commas and braces.
 #                      LNG (not LANG) sets the document language: LANG is the
 #                      shell's POSIX locale variable, so make would both inherit
@@ -96,8 +95,8 @@ endif
 # variant reuses the previous one's aux/bbl/glstex and rebuilds in fewer passes.
 # WARM=0 forces a fresh cold aux dir per variant (the older, slower behaviour).
 # matrix-full builds every variant in .Build/schools.conf (before a release).
-# matrix-quick builds each school once per engine, XeLaTeX included, taking
-# turns at EN/PT and at the degrees (for tests between releases).
+# matrix-quick builds each school once per engine, taking turns at EN/PT and
+# at the degrees (for tests between releases).
 matrix: matrix-full
 matrix-quick: QUICK = -q
 matrix-full matrix-quick: FASTWRITES ?= 1

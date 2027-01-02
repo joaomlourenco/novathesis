@@ -31,8 +31,8 @@
 #                subfolder YYYY-MM-DD@hh-mm-ss is created at invocation time)
 #   -j jobs      parallel jobs for -a (default: 1)
 #   -q           with -a, the shorter set for tests between releases: each
-#                school once per engine, XeLaTeX included, taking turns at
-#                its languages (EN and PT) and degrees
+#                school once per engine, taking turns at its languages
+#                (EN and PT) and degrees
 #   -n           dry run: print the latexmk commands only
 #   -v           verbose: show LaTeX output
 #
@@ -190,9 +190,8 @@ list_variants() {
 }
 
 # quick_variants -> the -q set, from list_variants on stdin, in the same format:
-# each school once per engine it has in schools.conf, plus XeLaTeX (every school
-# accepts it), taking turns at its languages (EN and PT, where it has both) and
-# degrees.
+# each school once per engine it has in schools.conf, taking turns at its
+# languages (EN and PT, where it has both) and degrees.
 quick_variants() {
   awk '
     {
@@ -210,7 +209,7 @@ quick_variants() {
         k = 0
         for (j = 1; j <= 3; j++) {
           e = eng[j]
-          if (e != "xe" && !((s, e) in E)) continue
+          if (!((s, e) in E)) continue
           l = enpt ? (((i + k) % 2) ? "en" : "pt") : L[s, (i + k) % NL[s]]
           d = D[s, (int(i / 2) + k) % ND[s]]
           print G[s, l], j, s, d, l, e
