@@ -4,7 +4,7 @@ This document summarizes the changes and improvements made to the **nova**thesis
 
 ---
 
-## v8.8.0 — Peacock: New Plumage (2027-01-01)
+## v8.8.0 — Lorikeet: True Colours (2027-01-01)
 
 ### What changes in your document
 *   **NOVA FCT MSc and PhD theses and DI-ADC reports have a new interior design** ([#628](https://github.com/joaomlourenco/novathesis/issues/628), [#642](https://github.com/joaomlourenco/novathesis/issues/642), [#644](https://github.com/joaomlourenco/novathesis/issues/644)): headings, running heads, captions, tables, call-out boxes, code listings and algorithms now use a palette taken from the cover, blue for MSc, green for PhD and red for DI-ADC. Covers and all other schools and degrees are unchanged.
