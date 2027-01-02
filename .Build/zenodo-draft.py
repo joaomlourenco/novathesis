@@ -15,10 +15,11 @@ API = "https://zenodo.org/api"
 CONCEPT = "21938603"  # the concept DOI is 10.5281/zenodo.21938603
 
 
-def call(method, url, body=None, content_type="application/json"):
+def call(method, url, body=None, content_type="application/json", accept="application/json"):
     request = urllib.request.Request(url, data=body, method=method, headers={
         "Authorization": "Bearer " + os.environ["ZENODO_TOKEN"],
         "User-Agent": "novathesis-release-workflow",
+        "Accept": accept,
     })
     if body is not None:
         request.add_header("Content-Type", content_type)
@@ -75,7 +76,8 @@ def main(version, date, pdf):
     # refuses the record's "created" and "updated" dates when they are sent back.
     # Send everything back, changing only what a release changes
     record_url = f"{API}/records/{draft['id']}/draft"
-    record = call("GET", record_url)
+    native = "application/vnd.inveniordm.v1+json"  # else Zenodo's older format
+    record = call("GET", record_url, accept=native)
     metadata = record["metadata"]
     metadata["version"] = version
     metadata["publication_date"] = date
@@ -84,7 +86,7 @@ def main(version, date, pdf):
             entry.update(date=date, description=f"Version {version}")
     keys = ("access", "files", "metadata", "custom_fields", "pids")
     body = {key: record[key] for key in keys if key in record}
-    saved = call("PUT", record_url, json.dumps(body).encode())
+    saved = call("PUT", record_url, json.dumps(body).encode(), accept=native)
     if saved.get("errors"):
         sys.exit(f"Draft saved with errors: {json.dumps(saved['errors'])}")
 
