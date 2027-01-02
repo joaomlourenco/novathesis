@@ -29,9 +29,14 @@
 \ntsetup{print/frontpage=true}
 \openany
 
-% Interior design: blue for MSc, green for PhD
-\ifmscdoc{\input{\DIRSCHOOLS/nova/fct/nova-fct-interior.clo}}{}%
-\ifphddoc{\input{\DIRSCHOOLS/nova/fct/nova-fct-interior.clo}}{}%
+% Interior design: blue for MSc, green for PhD, red for the DI-ADC report
+% (which sets \nt@interiorcolor before loading this file; that wins, as
+% the doctype it gives the document is not yet in effect here)
+\ifmscdoc{\providecommand*{\nt@interiorcolor}{blue}}{}%
+\ifphddoc{\providecommand*{\nt@interiorcolor}{green}}{}%
+\ifdefined\nt@interiorcolor
+  \input{\DIRSCHOOLS/nova/fct/nova-fct-interior.clo}%
+\fi
 
 
 %%=======================================================================

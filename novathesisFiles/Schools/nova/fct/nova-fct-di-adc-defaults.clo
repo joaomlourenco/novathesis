@@ -28,6 +28,7 @@
 \ifbscdoc{}{\ntsetup{doctype=bsc}}
 
 \def\@novafctcovercolor{red}
+\def\nt@interiorcolor{red}% interior design in the red of the cover
 \input{\DIRSCHOOLS/nova/fct/nova-fct-red-defaults.clo}
 
 

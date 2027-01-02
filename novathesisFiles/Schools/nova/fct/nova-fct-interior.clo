@@ -3,15 +3,15 @@
 %% NOVA thesis configuration file
 %%
 %% Design of the interior pages (not the covers), on a palette taken from
-%% the cover: blue for MSc, green for PhD.  Loaded for those documents
-%% only.  The colours can be changed with style/chapter/color,
-%% style/section/color and style/accent/color.
+%% the cover: blue for MSc, green for PhD, red for the DI-ADC report.
+%% Loaded for those documents only.  The colours can be changed with
+%% style/chapter/color, style/section/color and style/accent/color.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \typeout{NT FILE schools/nova/fct/nova-fct-interior.clo}%
 
 %----------------------------------------------------------------------
-% Palette: the MSc values, replaced below for PhD
+% Palette: the MSc values, replaced below for PhD and DI-ADC
 \definecolor{ntaccent}{HTML}{2E6CC3}     % the MSc cover blue
 \definecolor{ntnavy}{HTML}{17365E}       % headings, table heads, links
 \definecolor{ntmuted}{HTML}{5E6B7E}      % running heads
@@ -22,7 +22,7 @@
 \definecolor{ntamber}{HTML}{B7791F}      % warnings
 \definecolor{ntambertint}{HTML}{FBF5EA}
 
-\ifphddoc{%
+\ifdefstring{\nt@interiorcolor}{green}{%
   \definecolor{ntaccent}{HTML}{3A7E3C}%      the PhD cover green (darker dots)
   \definecolor{ntnavy}{HTML}{1D4220}%        the dark tone, here a deep green
   \definecolor{ntmuted}{HTML}{5F7061}%
@@ -30,6 +30,15 @@
   \definecolor{ntstripe}{HTML}{F2F8F2}%
   \definecolor{nttint}{HTML}{ECF5EC}%
   \definecolor{ntcode}{HTML}{F5F7F5}%
+}{}%
+\ifdefstring{\nt@interiorcolor}{red}{%
+  \definecolor{ntaccent}{HTML}{8A2846}%     the red cover (lighter dots)
+  \definecolor{ntnavy}{HTML}{55062A}%       the dark tone, here a deep wine
+  \definecolor{ntmuted}{HTML}{73606A}%
+  \definecolor{ntrule}{HTML}{DFC2CC}%
+  \definecolor{ntstripe}{HTML}{FAF2F4}%
+  \definecolor{nttint}{HTML}{F7ECF0}%
+  \definecolor{ntcode}{HTML}{F8F5F6}%
 }{}%
 
 %----------------------------------------------------------------------
