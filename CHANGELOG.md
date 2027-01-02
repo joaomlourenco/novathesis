@@ -8,6 +8,7 @@ This document summarizes the changes and improvements made to the **nova**thesis
 
 ### What is new
 *   **The new NOVA FCT design can be turned off:** `\ntsetup{style/chapter=bar}` gives the previous design, with its chapter openings, headings, tables and box colours ([#639](https://github.com/joaomlourenco/novathesis/issues/639)).
+*   **Build matrix (maintainers):** `make matrix-quick` builds each school once per engine, for tests between releases. `make matrix-full` (or `make matrix`) builds every variant, now with XeLaTeX too ([#650](https://github.com/joaomlourenco/novathesis/issues/650)).
 
 ---
 
