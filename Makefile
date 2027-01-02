@@ -1,6 +1,6 @@
 #-----------------------------------------------------------------------------
 # novathesis — Makefile
-# Version 8.7.0 (2026-12-30)
+# Version 8.8.0 (2027-01-01)
 #
 # The build engine is latexmk; all LaTeX-specific behavior (engine defaults,
 # biber, glossaries, clean lists) lives in ./latexmkrc.
@@ -73,7 +73,8 @@ LMKFLAGS := -time -file-line-error -shell-escape -synctex=1 \
 # the command through untouched and preserves its exit status, so it is safe in
 # front of any recipe.  Disable the report with NT_TIME=0.
 # Deliberately NOT applied to the 'watch' targets: latexmk -pvc never returns.
-TIMER := .Build/nt-time.sh
+# Called through sh because Overleaf drops the execute permission of the scripts.
+TIMER := sh .Build/nt-time.sh
 
 ifeq ($(BATCH),1)
   LMKFLAGS += -interaction=batchmode
@@ -126,7 +127,7 @@ build:
 	$(TIMER) $(RUN) $(LATEXMK) $(ENG) $(LMKFLAGS) $(BASE).tex
 	@cp -f $(AUXDIR)/$(BASE).pdf . 2>/dev/null || true
 	@cp -f $(AUXDIR)/$(BASE).synctex.gz . 2>/dev/null || true
-	@if [ -n "$(SIZE)" ]; then .Build/nt-shrink-pdf.sh "$(SIZE)" "$(BASE).pdf"; fi
+	@if [ -n "$(SIZE)" ]; then sh .Build/nt-shrink-pdf.sh "$(SIZE)" "$(BASE).pdf"; fi
 
 # --- Convenience targets --------------------------------------------------------
 ifeq ($(shell uname),Darwin)

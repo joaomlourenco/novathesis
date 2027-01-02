@@ -16,7 +16,16 @@
 \RequirePackage[p,osf,scaled=.98,space]{erewhon} % scaling by .98 not really necessary
 \renewcommand*{\FontPrettyName}{Erewhon}
 % \RequirePackage[scaled=.98]{erewhon-math} % scaling by .98 not really necessary
-\RequirePackage[varqu,varl]{inconsolata} % typewriter
+% the inconsolata/zi4 package only works with pdfLaTeX
+\ifxeorlua{%
+  \setmonofont{Inconsolatazi4-Regular.otf}[
+    BoldFont     = Inconsolatazi4-Bold.otf,
+    StylisticSet = {1,3},% as varl and varqu
+    HyphenChar   = None,
+  ]%
+}{%
+  \RequirePackage[varqu,varl]{inconsolata}%
+}%
 \renewcommand*{\FontPrettyNameMono}{Inconsolata}
 \RequirePackage[type1,scaled=.95]{cabin} % sans serif like Gill Sans
 \renewcommand*{\FontPrettyNameSans}{Cabin}

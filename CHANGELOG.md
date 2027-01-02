@@ -1,8 +1,41 @@
-# novathesis Template Changelog (v1.0.0 - v8.7.0)
+# novathesis Template Changelog (v1.0.0 - v8.8.0)
 
-This document summarizes the changes and improvements made to the **nova**thesis template from version **1.0.0** to the current version **8.7.0**.
+This document summarizes the changes and improvements made to the **nova**thesis template from version **1.0.0** to the current version **8.8.0**.
 
 ---
+
+## v8.8.0 — Peacock: New Plumage (2027-01-01)
+
+### What changes in your document
+*   **NOVA FCT MSc and PhD theses and DI-ADC reports have a new interior design** ([#628](https://github.com/joaomlourenco/novathesis/issues/628), [#642](https://github.com/joaomlourenco/novathesis/issues/642), [#644](https://github.com/joaomlourenco/novathesis/issues/644)): headings, running heads, captions, tables, call-out boxes, code listings and algorithms now use a palette taken from the cover, blue for MSc, green for PhD and red for DI-ADC. Covers and all other schools and degrees are unchanged.
+    *   There is no option to keep the previous design, and colours set for `highlightbox` and `warningbox` are overridden ([#639](https://github.com/joaomlourenco/novathesis/issues/639)). The default chapter style `bar` is replaced by `nova-bar`, its successor.
+
+### What is new
+*   **Two chapter styles, `nova-bar` and `nova-rule`**, and the option `style/chapter/title` (`auto`, `smallcaps`, `serif` or `sans`) to choose the lettering of their titles ([#631](https://github.com/joaomlourenco/novathesis/issues/631)).
+*   **Colour options for the new design:** `style/chapter/color`, `style/section/color` and `style/accent/color` take any colour name; unset, the design keeps its own colours ([#640](https://github.com/joaomlourenco/novathesis/issues/640)).
+
+### Renamed options
+The former names still work, so no change to your document is needed ([#641](https://github.com/joaomlourenco/novathesis/issues/641)).
+
+| Former name | New name |
+|---|---|
+| `color/links` | `style/links/color` |
+| `color/glossaries/gls` | `glossaries/gls/color` |
+| `abstractorder` | `abstract/order` |
+| `tocintoc` | `print/tocintoc` |
+| `listof/skip` | `print/otherlists/skip` |
+| `debug/color/grid` | `debug/grid/color` |
+
+### What was fixed
+*   **Final builds now pass PDF/A-2b validation** with LuaLaTeX and pdfLaTeX ([#618](https://github.com/joaomlourenco/novathesis/issues/618)), and with XeLaTeX when built with `make` or `latexmk` ([#627](https://github.com/joaomlourenco/novathesis/issues/627)).
+*   **DI-ADC reports no longer get a blank cover** when `doctype` is left at its default ([#646](https://github.com/joaomlourenco/novathesis/issues/646)).
+*   **Keywords were missing from the PDF/A metadata**, and garbled or duplicated in the PDF properties ([#625](https://github.com/joaomlourenco/novathesis/issues/625), [#626](https://github.com/joaomlourenco/novathesis/issues/626)).
+*   **The PDF Author was empty in UMinho documents** ([#619](https://github.com/joaomlourenco/novathesis/issues/619)).
+*   **Font styles that failed to build:** `libertine` ([#632](https://github.com/joaomlourenco/novathesis/issues/632)), `kpfonts` ([#633](https://github.com/joaomlourenco/novathesis/issues/633)), the three `palatino` styles ([#638](https://github.com/joaomlourenco/novathesis/issues/638)), and six styles under XeLaTeX ([#637](https://github.com/joaomlourenco/novathesis/issues/637)).
+*   **Code was not set in a monospaced font** with `libertine` and `erewhon` under LuaLaTeX and XeLaTeX ([#635](https://github.com/joaomlourenco/novathesis/issues/635)).
+*   **The large quotation mark of the quote page used the wrong font** under LuaLaTeX and XeLaTeX ([#634](https://github.com/joaomlourenco/novathesis/issues/634)).
+*   **Manual:** the header of the multi-page table ([#629](https://github.com/joaomlourenco/novathesis/issues/629)) and a stray ")" in an equation ([#636](https://github.com/joaomlourenco/novathesis/issues/636)).
+*   **`make` failed with "Permission denied" in theses synced through Overleaf**, which drops the execute permission of the `.Build/*.sh` scripts. The `Makefile` now calls them through `sh`.
 
 ## v8.7.0 — Bowerbird: Tidying the Nest (2026-12-30)
 

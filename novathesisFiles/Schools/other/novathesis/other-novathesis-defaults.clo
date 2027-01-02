@@ -18,7 +18,7 @@
 \ntsetup{docstatus = final}
 \ntsetup{print/frontpage = true}    % Shall a second cover page be forced?
 \ntsetup{spine/layout = trim}    % force the spine in any docstatus
-\ntsetup{color/links = ntred}
+\ntsetup{style/links/color = ntred}
 % \ntsetup{style/font = jost}
 
 % ————————————————————————
@@ -31,7 +31,8 @@
 
 \ntauthorname(m){João M. Lourenço}{João M. Lourenço}
 
-\ntdate(submission){2026-08-16}
+% The manual is dated by the template version (nt-version.sty)
+\expanded{\noexpand\ntdate(submission){\novathesisdate}}
 
 
 %%=======================================================================

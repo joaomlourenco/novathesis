@@ -18,13 +18,13 @@ L'ordine degli abstract varia a seconda della scuola. Se la tua scuola ha norme 
 Tuttavia, questo ordine può essere personalizzato aggiungendo uno dei seguenti al file \verb+5_packages.tex+.
 
 \begin{verbatim}
-    \ntsetup{abstractorder={<LANG_1>,...,<LANG_N>}}
-    \ntsetup{abstractorder={<MAIN_LANG>={<LANG_1>,...,<LANG_N>}}}
+    \ntsetup{abstract/order={<LANG_1>,...,<LANG_N>}}
+    \ntsetup{abstract/order={<MAIN_LANG>={<LANG_1>,...,<LANG_N>}}}
 \end{verbatim}
 
 Ad esempio, per un documento principale scritto in tedesco con abstract scritti in tedesco, inglese e italiano (in questo ordine) utilizzare:
 \begin{verbatim}
-    \ntsetup{abstractorder={de={de,en,it}}}
+    \ntsetup{abstract/order={de={de,en,it}}}
 \end{verbatim}
 
 Per quanto riguarda i contenuti, gli abstract non dovranno superare una pagina e potranno rispondere alle seguenti domande (è fondamentale adeguarsi alle prassi abituali della propria area scientifica):

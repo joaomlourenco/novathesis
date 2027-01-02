@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #-----------------------------------------------------------------------------
 # novathesis — nt-variant.sh
-# Version 8.7.0 (2026-12-30)
+# Version 8.8.0 (2027-01-01)
 #
 # Build one (or all) school variants of the template WITHOUT touching the
 # working copy. Settings are injected at the command line through the

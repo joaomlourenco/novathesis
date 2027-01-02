@@ -4,8 +4,8 @@
 %%  novathesis — nt-covers.sty
 %% ----------------------------------------------------------------------------
 %%
-%% Version 8.7.0 (2026-12-30)
-%% Copyright (C) 2004-26 by João M. Lourenço <joao.lourenco@fct.unl.pt>
+%% Version 8.8.0 (2027-01-01)
+%% Copyright (C) 2004-27 by João M. Lourenço <joao.lourenco@fct.unl.pt>
 %% Departamento de Informática (www.di.fct.unl.pt)
 %% Faculdade de Ciências e Tecnologia (www.fct.unl.pt)
 %% Universidade NOVA de Lisboa (www.unl.pt)
@@ -695,11 +695,11 @@
   {
     % No default hardcoded in the argument spec: '#1' omitted (as happens
     % on the automatic debug=cover call site above) falls back to the
-    % configurable \ntsetup{debug/color/grid=...} instead of a fixed
+    % configurable \ntsetup{debug/grid/color=...} instead of a fixed
     % color that may clash with the cover's own background (e.g. the
     % original hardcoded "orange" against a red cover).
     \IfNoValueTF { #1 }
-      { \edef \l_nt_covers_debuggrid_color_tl { \option{/novathesis/debug/color/grid} } }
+      { \edef \l_nt_covers_debuggrid_color_tl { \option{/novathesis/debug/grid/color} } }
       { \tl_set:Nn \l_nt_covers_debuggrid_color_tl { #1 } }
     % Round outward to the nearest whole mm: left/top down (never past the
     % true margin, moving the near edge toward the page edge), right/bottom

@@ -14,11 +14,20 @@
 
 \RequirePackage[sb]{libertine}
 \renewcommand*{\FontPrettyName}{Linux Libertine}
-\RequirePackage[varqu,varl]{zi4}% inconsolata
+% the inconsolata/zi4 package only works with pdfLaTeX
+\ifxeorlua{%
+  \setmonofont{Inconsolatazi4-Regular.otf}[
+    BoldFont     = Inconsolatazi4-Bold.otf,
+    StylisticSet = {1,3},% as varl and varqu
+    HyphenChar   = None,
+  ]%
+}{%
+  \RequirePackage[varqu,varl]{zi4}%
+}%
 \renewcommand*{\FontPrettyNameMono}{Inconsolata (zi4)}
 \useosf % osf for text, not math
 \RequirePackage[
-  supstfm   = libertinesups,%
+  libertine,% superiors >= 2.0 has no supstfm option
   supscaled = 1.2,%
   raised    = -.13em
 ]{superiors}

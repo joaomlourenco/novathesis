@@ -1,0 +1,40 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% novathesisFiles/ChapStyles/nova-rule.sty
+%% NOVA thesis configuration file
+%%
+%% A left-aligned chapter opening: "CHAPTER 1" in small tracked capitals,
+%% the title below it and a rule across the page (sans unless
+%% style/chapter/title says otherwise).
+%% See also nova-bar.sty, which stays close to the "bar" style.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\typeout{NT FILE novathesisFiles/ChapStyles/nova-rule.sty}%
+
+% Colours, fonts and the choice of lettering
+\input{\DIRCHAPSTYLES/nova-lettering.def}
+
+\makechapterstyle{nova-rule}{%
+  \def\nt@chaplayout{sans}%
+  \setlength{\beforechapskip}{0pt}%
+  \setlength{\midchapskip}{10pt}%
+  \setlength{\afterchapskip}{30pt}%
+  \renewcommand*{\chapterheadstart}{\vspace*{8mm}}%
+  \renewcommand*{\chapnamefont}{\ntchaplabelface\normalsize\nt@chapink{ntaccent}}%
+  \renewcommand*{\chapnumfont}{\chapnamefont}%
+  \renewcommand*{\printchaptername}{%
+    {\chapnamefont\ntspacedcaps{\@chapapp}}}%
+  \renewcommand*{\chapternamenum}{{\chapnamefont\enspace}}%
+  \renewcommand*{\printchapternum}{{\chapnumfont\thechapter}}%
+  \renewcommand*{\afterchapternum}{\par\nobreak\vskip\midchapskip}%
+  \renewcommand*{\printchapternonum}{}%
+  \renewcommand*{\chaptitlefont}{%
+    \ntchaptitleface\nt@chapink{ntnavy}}%
+  \renewcommand*{\printchaptertitle}[1]{%
+    {\SingleSpacing\chaptitlefont\raggedright\hyphenpenalty=10000 ##1\strut\par}}% the strut: same gap with or without descenders
+  \renewcommand*{\afterchaptertitle}{%
+    \par\nobreak\vskip 2pt
+    {\color{ntaccent}\hrule height 1.2pt}%
+    \nobreak\vskip\afterchapskip}%
+}
+
+\chapterstyle{nova-rule}

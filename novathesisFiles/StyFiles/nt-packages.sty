@@ -4,8 +4,8 @@
 %%  novathesis — nt-packages.sty
 %% ----------------------------------------------------------------------------
 %%
-%% Version 8.7.0 (2026-12-30)
-%% Copyright (C) 2004-26 by João M. Lourenço <joao.lourenco@fct.unl.pt>
+%% Version 8.8.0 (2027-01-01)
+%% Copyright (C) 2004-27 by João M. Lourenço <joao.lourenco@fct.unl.pt>
 %% Departamento de Informática (www.di.fct.unl.pt)
 %% Faculdade de Ciências e Tecnologia (www.fct.unl.pt)
 %% Universidade NOVA de Lisboa (www.unl.pt)
@@ -265,10 +265,9 @@
     breaklinks=true,
     colorlinks=true,
     hypertexnames=true,     % prevents duplicate PDF destinations from memoir's double caption rendering
-    pdfdisplaydoctitle=true,
     unicode=true,
   }{hyperref}
-  % ── PDF/A-2b archival output (single-pass) ────────────────────────
+  % ── PDF/A-2b archival output ──────────────────────────────────────
   % When docstatus=final and pdfa=true (the default), load pdfx[a-2b]
   % BEFORE hyperref so pdfx controls the PDF version and XMP metadata.
   %
@@ -280,6 +279,10 @@
   \ifdocfinal{%
     \iftoggle{/novathesis/pdfa}{%
       % Write XMP metadata file for pdfx (cover data available from 3_cover.tex)
+      % pdfx builds the XMP packet as it loads, long before the abstracts are
+      % read, so the keywords are those the previous run saved (nt-render-matter).
+      \def\@nt@pdfx{}% flag: pdfx owns the PDF metadata
+      \InputIfFileExists{\jobname.ntkw}{}{}%
       \newwrite\@nt@xmp@out
       \immediate\openout\@nt@xmp@out=\jobname.xmpdata
       \immediate\write\@nt@xmp@out{\string\Title{\GetDocTitle(\@LANG@MAIN,main,plain)}}%
@@ -288,17 +291,40 @@
       \IfMemVoidTF{DocTitle}{\@LANG@MAIN,sub,plain}{}{%
         \immediate\write\@nt@xmp@out{\string\Subject{\GetDocTitle(\@LANG@MAIN,sub,plain)}}%
       }%
+      \ifdefined\ntpdfkeywords
+        \ifx\ntpdfkeywords\@empty\else
+          \@nt@makexmpkeywords
+          \immediate\write\@nt@xmp@out{\string\Keywords{\unexpanded\expandafter{\@nt@xmpkeywords}}}%
+        \fi
+      \fi
       \immediate\write\@nt@xmp@out{\string\Language{\@LANG@MAIN}}%
       \immediate\closeout\@nt@xmp@out
       % Pre-load luatex85 before pdfx so the pdfminorversion check is correct
       \@ifpackageloaded{luatex85}{}{\RequirePackage{luatex85}}%
       \RequirePackage[a-2b]{pdfx}%    % sets PDF/A-2b and embeds XMP metadata
+      % The info dict Keywords are written by nt-render-matter; without this a
+      % single keyword would make pdfx write them too, repeating the key
+      \ifxetex\else\global\let\pdfx@pdfKeywords\@empty\fi
+      % The optional CIDSet list of embedded fonts is written incomplete for some
+      % fonts, which PDF/A does not allow: leave it out
+      \ifluatex\pdfvariable omitcidset=1\relax\fi
+      \ifdefined\pdfomitcidset\pdfomitcidset=1\relax\fi
     }{}%
   }{}%
   % ── hyperref ──────────────────────────────────────────────────────
   \RequirePackage{hyperref}           % PDF hyperlinks, metadata & bookmarks
+  % pdfx writes /ViewerPreferences itself; asking hyperref too repeats the key
+  \@ifpackageloaded{pdfx}{}{\hypersetup{pdfdisplaydoctitle=true}}%
   \RequirePackage{fix-hyperref}       % Patches hyperref immediately after loading
   \RequirePackage{bookmark}           % Extends hyperref bookmarks
+  % hyperxmp (loaded e.g. by doclicense) removes Author and Keywords from the
+  % PDF properties, keeping them in the XMP metadata only: keep both.  It may
+  % do so at once or at the end of the preamble, so cover both cases.
+  \AddToHook{package/hyperxmp/before}{\global\let\nt@PDF@FinishDoc\PDF@FinishDoc}%
+  \AddToHook{package/hyperxmp/after}{%
+    \hypersetup{keeppdfinfo}%
+    \global\let\PDF@FinishDoc\nt@PDF@FinishDoc
+  }%
 
   % ── glossaries-extra (must be loaded after hyperref) ──────────────
   \PassOptionsToPackage{
@@ -361,4 +387,8 @@
   % the thesis supplies the cite keys via StyFiles/fix-bib.bib; letting the
   % package auto-write its own aidisclose.bib would duplicate those keys.
   \RequirePackage[autobib=false,nocite=false]{aidisclose}  % AI disclosure watermark / statement
+  % The default \checkmark comes from txsym, whose glyph width disagrees with its
+  % font metrics (not allowed in PDF/A).  7-aidisclose.tex may still change it.
+  \RequirePackage{pifont}%
+  \AIDcheckmarkSymbol{\ding{51}}%
 }

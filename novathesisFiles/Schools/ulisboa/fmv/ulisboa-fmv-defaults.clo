@@ -26,7 +26,7 @@
 \ntsetup{style/chapter=fmv}
 \ntsetup{lang/cover=pt}
 \ntsetup{print/frontpage=true}
-\ifdocworking{}{\ntsetup{color/links=black}}
+\ifdocworking{}{\ntsetup{style/links/color=black}}
 \ntsetup{print/statement=true}
 \ntsetup{numbering/floats=sequential}
 

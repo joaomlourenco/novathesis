@@ -4,8 +4,8 @@
 %%  novathesis — novathesis.cls
 %% ----------------------------------------------------------------------------
 %%
-%% Version 8.7.0 (2026-12-30)
-%% Copyright (C) 2004-26 by João M. Lourenço <joao.lourenco@fct.unl.pt>
+%% Version 8.8.0 (2027-01-01)
+%% Copyright (C) 2004-27 by João M. Lourenço <joao.lourenco@fct.unl.pt>
 %% Departamento de Informática (www.di.fct.unl.pt)
 %% Faculdade de Ciências e Tecnologia (www.fct.unl.pt)
 %% Universidade NOVA de Lisboa (www.unl.pt)
@@ -78,7 +78,7 @@
 %%          https://www.reddit.com/r/novathesis/
 
 
-\ProvidesClass{novathesis}[Version 8.7.0 (2026-12-30) novathesis template class file]
+\ProvidesClass{novathesis}[Version 8.8.0 (2027-01-01) novathesis template class file]
 \NeedsTeXFormat{LaTeX2e}[2023-06-01]
 
 \def\DIRNTFILES{./novathesisFiles}

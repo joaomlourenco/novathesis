@@ -17,14 +17,14 @@
 Однак цей порядок можна змінити, додавши до файлу \verb+5_packages.tex+ один з наступних рядків:
  
 \begin{verbatim}
-    \ntsetup{abstractorder={<LANG_1>,...,<LANG_N>}}
-    \ntsetup{abstractorder={<MAIN_LANG>={<LANG_1>,...,<LANG_N>}}}
+    \ntsetup{abstract/order={<LANG_1>,...,<LANG_N>}}
+    \ntsetup{abstract/order={<MAIN_LANG>={<LANG_1>,...,<LANG_N>}}}
 \end{verbatim}
 
 Наприклад, для основного документа, написаного німецькою мовою, з анотаціями, написаними німецькою, англійською та італійською мовами, використовуйте (у такому порядку):
 
 \begin{verbatim}
-    \ntsetup{abstractorder={de={de,en,it}}}
+    \ntsetup{abstract/order={de={de,en,it}}}
 \end{verbatim}
 
 Щодо змісту, то анотації не повинні перевищувати однієї сторінки та можуть відповідати на наступні питання (важливо також дотримуватися звичайних практик вашої наукової галузі):

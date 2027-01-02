@@ -1,0 +1,236 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% novathesisFiles/Schools/nova/fct/nova-fct-interior.clo
+%% NOVA thesis configuration file
+%%
+%% Design of the interior pages (not the covers), on a palette taken from
+%% the cover: blue for MSc, green for PhD, red for the DI-ADC report.
+%% Loaded for those documents only.  The colours can be changed with
+%% style/chapter/color, style/section/color and style/accent/color.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\typeout{NT FILE schools/nova/fct/nova-fct-interior.clo}%
+
+%----------------------------------------------------------------------
+% Palette: the MSc values, replaced below for PhD and DI-ADC
+\definecolor{ntaccent}{HTML}{2E6CC3}     % the MSc cover blue
+\definecolor{ntnavy}{HTML}{17365E}       % headings, table heads, links
+\definecolor{ntmuted}{HTML}{5E6B7E}      % running heads
+\definecolor{ntrule}{HTML}{B9CCEA}       % light rules
+\definecolor{ntstripe}{HTML}{F2F5FB}     % table stripes
+\definecolor{nttint}{HTML}{EEF3FB}       % call-out background
+\definecolor{ntcode}{HTML}{F5F6F8}       % code background
+\definecolor{ntamber}{HTML}{B7791F}      % warnings
+\definecolor{ntambertint}{HTML}{FBF5EA}
+
+\ifdefstring{\nt@interiorcolor}{green}{%
+  \definecolor{ntaccent}{HTML}{3A7E3C}%      the PhD cover green (darker dots)
+  \definecolor{ntnavy}{HTML}{1D4220}%        the dark tone, here a deep green
+  \definecolor{ntmuted}{HTML}{5F7061}%
+  \definecolor{ntrule}{HTML}{BEDAC0}%
+  \definecolor{ntstripe}{HTML}{F2F8F2}%
+  \definecolor{nttint}{HTML}{ECF5EC}%
+  \definecolor{ntcode}{HTML}{F5F7F5}%
+}{}%
+\ifdefstring{\nt@interiorcolor}{red}{%
+  \definecolor{ntaccent}{HTML}{8A2846}%     the red cover (lighter dots)
+  \definecolor{ntnavy}{HTML}{55062A}%       the dark tone, here a deep wine
+  \definecolor{ntmuted}{HTML}{73606A}%
+  \definecolor{ntrule}{HTML}{DFC2CC}%
+  \definecolor{ntstripe}{HTML}{FAF2F4}%
+  \definecolor{nttint}{HTML}{F7ECF0}%
+  \definecolor{ntcode}{HTML}{F8F5F6}%
+}{}%
+
+%----------------------------------------------------------------------
+% Headings in a sans face; the body font and the covers are not touched
+\ifxeorlua{%
+  \newfontfamily\ntheadfont{SourceSans3}[
+    Extension      = .otf,
+    UprightFont    = *-Regular,
+    BoldFont       = *-Bold,
+    ItalicFont     = *-RegularIt,
+    BoldItalicFont = *-BoldIt,
+  ]%
+  % chapter titles set in sans are semibold
+  \newfontfamily\ntchaptersansfont{SourceSans3}[
+    Extension  = .otf,
+    UprightFont    = *-Semibold,
+    ItalicFont     = *-SemiboldIt,
+    BoldFont       = *-Bold,
+    BoldItalicFont = *-BoldIt,
+  ]%
+}{%
+  \providecommand*{\ntheadfont}{\sffamily}%
+}
+
+% Chapter openings: nova-bar (close to the official "bar") is the default;
+% keep a style the user chose, e.g. nova-rule
+\ifoptionequal{/novathesis/style/chapter}{bar}{\ntsetup{style/chapter=nova-bar}}{}
+
+%----------------------------------------------------------------------
+% Algorithms: an algorithm2e frame style drawn with tcolorbox.  The caption
+% goes in the title bar; numbering and the List of Algorithms are unchanged.
+\newcommand{\algocf@style@ntbox}{\renewcommand{\algocf@style}{ntbox}}
+\def\@algocf@capt@ntbox{intitle}% placed by the box itself, not by algorithm2e
+\newcommand{\algocf@makecaption@ntbox}[2]{%
+  \global\sbox\algocf@capbox{\parbox{\dimexpr\algowidth-14pt\relax}{%
+    \def\AlCapSty##1{##1}\def\AlCapFnt{}%
+    \raggedright\ntheadfont\small\color{white}\textbf{#1}\quad #2}}}
+\def\@algocf@pre@ntbox{\noindent\begin{lrbox}{\algocf@algoframe}}
+\def\@algocf@post@ntbox{\end{lrbox}%
+  \ifvoid\algocf@capbox
+    \tcbset{nt algo title/.style={}}%
+  \else
+    \tcbset{nt algo title/.style={title={\usebox\algocf@capbox}}}%
+  \fi
+  % the frame sits half a rule outside, so the body keeps its full width
+  \noindent\hbox to\hsize{\hss
+  \begin{tcolorbox}[enhanced, nobeforeafter, width=\dimexpr\hsize+1pt\relax, boxsep=0pt,
+      boxrule=0.5pt, arc=0pt, outer arc=0pt, colframe=ntsection, colback=white,
+      colbacktitle=ntsection, left=0pt, right=0pt, top=3pt, bottom=3pt,
+      lefttitle=7pt, righttitle=7pt, toptitle=3.5pt, bottomtitle=3.5pt,
+      nt algo title]%
+    \box\algocf@algoframe
+  \end{tcolorbox}\hss}\par
+  \global\setbox\algocf@capbox\box\voidb@x}
+
+%----------------------------------------------------------------------
+% Everything below overrides definitions made later in the preamble.
+% (A macro, so that ##1 means #1 when it runs.)
+\newcommand*{\nt@interior@apply}{%
+  %--------------------------------------------------------------------
+  % Colours: style/accent/color and style/section/color, if set
+  \ifoptionvoid{/novathesis/style/accent/color}{}{%
+    \colorlet{ntaccent}{\option{/novathesis/style/accent/color}}%
+    \colorlet{ntrule}{ntaccent!35}}%
+  \colorlet{ntsection}{ntnavy}%
+  \colorlet{ntsectionnum}{ntaccent}%
+  \ifoptionvoid{/novathesis/style/section/color}{}{%
+    \colorlet{ntsection}{\option{/novathesis/style/section/color}}%
+    \colorlet{ntsectionnum}{ntsection}}%
+  %--------------------------------------------------------------------
+  % Links: recolour the default only, a style/links/color choice still wins
+  \colorlet{DarkBlue}{ntnavy}%
+  %--------------------------------------------------------------------
+  % Sections
+  \setsecheadstyle{\ntheadfont\Large\bfseries\color{ntsection}\raggedright}%
+  \setsubsecheadstyle{\ntheadfont\large\bfseries\color{ntsection}\raggedright}%
+  \setsubsubsecheadstyle{\ntheadfont\normalsize\bfseries\color{ntsection}\raggedright}%
+  \setparaheadstyle{\ntheadfont\normalsize\bfseries\color{ntsection}}%
+  \setsecnumformat{{\color{ntsectionnum}\csname the##1\endcsname}\quad}%
+  %--------------------------------------------------------------------
+  % Table of contents
+  \renewcommand*{\cftpartfont}{\ntheadfont\bfseries\large}%
+  \renewcommand*{\cftchapterfont}{\ntheadfont\bfseries}%
+  \renewcommand*{\cftchapterpagefont}{\ntheadfont\bfseries}%
+  %--------------------------------------------------------------------
+  % Running heads and page numbers
+  \nouppercaseheads
+  \def\ntrunning{\ntheadfont\footnotesize\color{ntmuted}}%
+  \def\ntfolio{\ntheadfont\small\color{ntsection}\thepage}%
+  \makeevenhead{novathesis@mainmatter}{\ntrunning\leftmark}{}{}%
+  \makeoddhead{novathesis@mainmatter}{}{}{\ntrunning\rightorleftmark}%
+  \makeheadrule{novathesis@mainmatter}{\textwidth}{0.6pt}%
+  \makeheadfootruleprefix{novathesis@mainmatter}{\color{ntrule}}{}%
+  \makeoddfoot{novathesis@mainmatter}{}{\ntfolio}{}%
+  \makeevenfoot{novathesis@mainmatter}{}{\ntfolio}{}%
+  \makeoddfoot{novathesis@frontmatter}{}{\ntfolio}{}%
+  \makeevenfoot{novathesis@frontmatter}{}{\ntfolio}{}%
+  \makeoddfoot{plain}{}{\ntfolio}{}%
+  \makeevenfoot{plain}{}{\ntfolio}{}%
+  %--------------------------------------------------------------------
+  % Captions
+  \captionnamefont{\ntheadfont\small\bfseries\color{ntaccent}}%
+  \captiontitlefont{\small}%
+  \captiondelim{\quad}%
+  \subcaptionlabelfont{\ntheadfont\footnotesize\bfseries\color{ntaccent}}%
+  \subcaptionfont{\footnotesize}%
+  % figures restyled with the float package (\restylefloat) bypass these
+  \ifcsdef{floatc@plain}{\def\floatc@plain##1##2{\@makecaption{##1}{##2}}}{}%
+  % algorithm2e: boxed, unless another style than the template's "ruled"
+  % was chosen (which then keeps the caption fonts set here)
+  \ifcsdef{algocf@style}{%
+    \ifdefstring{\algocf@style}{ruled}{\RestyleAlgo{ntbox}}{}%
+  }{}%
+  \ifcsdef{SetAlCapFnt}{%
+    \SetAlCapFnt{\ntheadfont\small\bfseries\color{ntaccent}}%
+    \SetAlCapNameFnt{\small}%
+  }{}%
+  %--------------------------------------------------------------------
+  % Tables: navy header row, light stripes
+  \colorlet{headgray}{ntsection}%
+  \colorlet{rowgray}{ntstripe}%
+  \colorlet{GhostWhite}{ntstripe}%
+  \colorlet{Gainsboro}{headgray}%
+  \arrayrulecolor{ntsection}%
+  \nt@headrowink
+  \ifcsdef{ShadedTabular}{%
+    % booktabs leaves white gaps around a coloured header: close them
+    \AtBeginEnvironment{ShadedTabular}{\nt@tightrules}%
+    \AtBeginEnvironment{ShadedTabularX}{\nt@tightrules}%
+  }{}%
+  %--------------------------------------------------------------------
+  % Call-out boxes: a tint and a side bar
+  \tcbset{ntcallout/.style 2 args={%
+    enhanced, breakable, boxrule=0pt, leftrule=3pt, arc=0pt, outer arc=0pt,
+    colframe=##1, colback=##2, colbacktitle=##2, coltitle=##1!75!black,
+    fonttitle=\ntheadfont\bfseries, titlerule=0pt, toptitle=3pt,
+    bottomtitle=-3pt, left=8pt, right=8pt}}%
+  \ifcsdef{highlightbox}{%
+    \renewenvironment{highlightbox}[1][]
+      {\begin{tcolorbox}[ntcallout={ntaccent}{nttint},##1]}
+      {\end{tcolorbox}}%
+  }{}%
+  \ifcsdef{warningbox}{%
+    \renewenvironment{warningbox}[1][]
+      {\begin{tcolorbox}[ntcallout={ntamber}{ntambertint},##1]}
+      {\end{tcolorbox}}%
+  }{}%
+  % The manual's macro boxes are drawn from "blue": use the palette
+  \AtBeginEnvironment{macrodoc}{\colorlet{blue}{ntaccent}}%
+  %--------------------------------------------------------------------
+  % Code listings
+  \colorlet{bgcolorlst}{ntcode}%
+  %--------------------------------------------------------------------
+  % Lists
+  \ifcsdef{setlist}{%
+    \setlist[itemize,1]{label=\textcolor{ntaccent}{\textbullet}}%
+  }{}%
+  %--------------------------------------------------------------------
+  % AI disclosure checklist
+  \ifcsdef{AIDcheckmarkColor}{%
+    \AIDcheckmarkColor{ntaccent}%
+    \AIDboxUsedColor{ntsection}%
+  }{}%
+}
+\AtBeginDocument{\nt@interior@apply}
+
+%----------------------------------------------------------------------
+% White, bold, sans text in every cell of a header row ("headgray"),
+% whatever the markup in the cells.  colortbl sets and resets the row
+% colour; each cell only has to look at it.
+\newcommand*{\nt@tightrules}{%
+  \setlength{\aboverulesep}{0pt}%
+  \setlength{\belowrulesep}{0pt}%
+}
+\def\nt@headcolor{\CT@color{headgray}}
+\def\nt@headcolor@alt{\CT@color{Gainsboro}}
+\def\nt@headink{\leavevmode\ntheadfont\bfseries\color{white}}
+\def\nt@cellink{%
+  \ifx\CT@row@color\nt@headcolor
+    \nt@headink
+  \else
+    \ifx\CT@row@color\nt@headcolor@alt
+      \nt@headink
+    \fi
+  \fi
+}
+\newcommand*{\nt@headrowink}{%
+  \IfHookExistsTF{tbl/cell/begin}{%
+    \AddToHook{tbl/cell/begin}{\nt@cellink}%
+  }{%
+    % older LaTeX has no cell hooks: keep the header light enough for black text
+    \colorlet{headgray}{ntrule}%
+    \colorlet{Gainsboro}{ntrule}%
+  }%
+}
