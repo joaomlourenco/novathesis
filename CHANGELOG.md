@@ -4,6 +4,21 @@ This document summarizes the changes and improvements made to the **nova**thesis
 
 ---
 
+## Unreleased
+
+### What changes in your document
+*   **Chapter titles in NOVA FCT MSc and PhD theses and DI-ADC reports are now set in serif**, upper and lower case, instead of small capitals. `\ntsetup{style/chapter/title=smallcaps}` gives the previous lettering.
+
+### What was fixed
+*   **The `elegant` chapter style builds again:** `style/chapter=elegant` stopped with an error at the first chapter title ([#648](https://github.com/joaomlourenco/novathesis/issues/648)).
+*   **French builds with pdfLaTeX again** ([#651](https://github.com/joaomlourenco/novathesis/issues/651)). French, Italian and Catalan AI disclosure statements also print their apostrophes correctly (it was "dálgorithmes" for "d'algorithmes"). The AI disclosure statement now always uses the language files that come with the template, so its footnotes may differ from those of your TeX Live copy.
+*   **Greek builds with LuaLaTeX and XeLaTeX** ([#652](https://github.com/joaomlourenco/novathesis/issues/652)). A thesis written in Greek now needs one of those two engines, and pdfLaTeX says so. Greek abstracts in other theses work with all three.
+*   **Ukrainian builds with pdfLaTeX, and no Cyrillic letters are lost** ([#653](https://github.com/joaomlourenco/novathesis/issues/653)).
+*   With Ukrainian or Greek, if the selected fonts lack those letters, Libertinus is used for them.
+*   **A university or school with no name in the document's language now gets its English name**, with a warning in the log, instead of stopping the build ([#654](https://github.com/joaomlourenco/novathesis/issues/654)).
+
+---
+
 ## v8.8.1 (2027-01-02)
 
 ### What is new

@@ -110,6 +110,11 @@
     \colorlet{ntsection}{\option{/novathesis/style/section/color}}%
     \colorlet{ntsectionnum}{ntsection}}%
   %--------------------------------------------------------------------
+  % Chapter titles: style/chapter/title=auto means serif in this design
+  \def\nt@chapface@auto@num{\nt@chapface@serif@num}%
+  \def\nt@chapface@auto@title{\nt@chapface@serif@title}%
+  \def\nt@chapface@auto@label{\nt@chapface@serif@label}%
+  %--------------------------------------------------------------------
   % Links: recolour the default only, a style/links/color choice still wins
   \colorlet{DarkBlue}{ntnavy}%
   %--------------------------------------------------------------------

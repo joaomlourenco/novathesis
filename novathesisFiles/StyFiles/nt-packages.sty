@@ -164,8 +164,13 @@
   \RequirePackage[no-math]{fontspec}  % OpenType font selection (XeLaTeX / LuaLaTeX)
   \defaultfontfeatures{Ligatures=TeX}
 \else
+  % Cyrillic and Greek, for uk and gr text. T1 is loaded last, to stay the default
+  \IfFileExists{t2aenc.def}{\RequirePackage[T2A]{fontenc}}{}
+  \IfFileExists{lgrenc.def}{\RequirePackage[LGR]{fontenc}}{}
   \RequirePackage[T1]{fontenc}  % 256-glyph output encoding (pdfLaTeX)
 \fi
+% Greek letter macros (\textepsilon, ...), used by the Greek strings
+\IfFileExists{textalpha.sty}{\RequirePackage{textalpha}}{}
 
 % Preferred sans-serif stack: Inter → Helvet → Gillius2 → LaTeX default
 \ExplSyntaxOn
@@ -190,6 +195,17 @@
 %% LANGUAGE & LOCALIZATION
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \RequirePackage[english]{babel}  % Multilingual support; active language switched later
+
+% pdfLaTeX: babel's .ini based languages do not switch the font encoding, so
+% Ukrainian gets T2A here (and \normalfont must keep it, hence the default)
+\iftutex\else
+  \AddBabelHook{nt-cyrillic}{afterextras}{%
+    \ifdefstring{\languagename}{ukrainian}
+      {\def\encodingdefault{T2A}\fontencoding{T2A}\selectfont}
+      {\ifdefstring{\encodingdefault}{T2A}
+         {\def\encodingdefault{T1}\fontencoding{T1}\selectfont}{}}%
+  }
+\fi
 
 % Provide fallback stubs for older babel versions that lack these commands
 \AtBeginDocument{%

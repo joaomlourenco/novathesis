@@ -70,19 +70,12 @@
 
 
 \ExplSyntaxOn
-% Robust titlecase function: modifies the TL variable in-place
-\tl_new:N \l__nt_titlecase_head_tl
-\tl_new:N \l__nt_titlecase_tail_tl
+% Robust titlecase function: modifies the TL variable in-place. It must not
+% split the word by tokens: with pdfLaTeX a non-ASCII letter is several of
+% them, and half a letter sends the case change into an endless loop
 \cs_new_protected:Nn \nt_titlecase_first:N
  {
-   \tl_if_empty:NF #1
-    {
-      \tl_set:Ne \l__nt_titlecase_head_tl { \tl_head:N #1 }
-      \tl_set:Ne \l__nt_titlecase_tail_tl { \tl_tail:N #1 }
-      \tl_set:Ne #1
-        { \exp_not:N \MakeUppercase { \l__nt_titlecase_head_tl }
-          \l__nt_titlecase_tail_tl }
-    }
+   \tl_set:Ne #1 { \exp_args:NV \text_titlecase_first:n #1 }
  }
 
 \tl_new:N \l__nt_titlecase_work_tl
@@ -2150,6 +2143,43 @@
 
 \NewMemStore{University}
 \NewMemStore{School}
+
+% A university or school with no name in one of the document's languages gets
+% its English name there (also for sub-keys, e.g. (isel,en)). Logos are left
+% alone: the schools that have them per language choose their own fallback
+\ExplSyntaxOn
+\prop_new:N \l__nt_names_prop
+\tl_new:N \l__nt_namekey_tl
+\cs_new_protected:Npn \__nt_english_name:nn #1#2 % #1: store  #2: language
+  {
+    \prop_set_eq:Nc \l__nt_names_prop { g__mem_#1_prop }
+    \prop_map_inline:Nn \l__nt_names_prop
+      {
+        \tl_set:Nn \l__nt_namekey_tl {##1}
+        \regex_match:nnF { \A logo } {##1}
+          {
+            \regex_replace_once:nnNT { (\A|,) en \Z } { \1 #2 } \l__nt_namekey_tl
+              {
+                \prop_if_in:cVF { g__mem_#1_prop } \l__nt_namekey_tl
+                  {
+                    \prop_gput:cVn { g__mem_#1_prop } \l__nt_namekey_tl {##2}
+                    \ClassWarning { novathesis }
+                      { No~#1~name~for~'\l__nt_namekey_tl',~using~the~English~one }
+                  }
+              }
+          }
+      }
+  }
+\cs_new_protected:Npn \__nt_english_names:
+  {
+    \exp_args:No \clist_map_inline:nn { \@LANG@LOADED }
+      {
+        \__nt_english_name:nn { University } {##1}
+        \__nt_english_name:nn { School } {##1}
+      }
+  }
+\AtBeginDocument { \__nt_english_names: }
+\ExplSyntaxOff
 
 \NewMemStore{DocTitle}
 
